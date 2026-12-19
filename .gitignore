@@ -1,5 +1,6 @@
 *.iml
 .gradle
+.kotlin
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -13,3 +14,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# IA: identificação local e configurações pessoais do Claude Code (não versionar)
+/doc/*.local.md
+/.claude/settings.local.json
+# Segredos de assinatura
+*.jks
+*.keystore

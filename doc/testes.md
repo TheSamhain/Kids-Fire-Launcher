@@ -8,6 +8,19 @@
 
 Regra: **teste primeiro**. Mudou regra de negócio → atualizar `requisitos.md` (cenários) e os testes.
 
+## Testes de tela (Compose UI test)
+- Ferramenta: testes de UI do Compose (`androidx.compose.ui:ui-test-junit4`, já no catalog) rodados no emulador Android TV API 28 com `./gradlew connectedDebugAndroidTest`.
+- Chave do projeto em `AGENTS.md`: **desabilitado**. A IA só roda a pedido de quem está como "sim" em `doc/desenvolvedores.md` (ADR-016). Nenhuma automação sobe o emulador.
+- Elementos que o teste precisa achar recebem `Modifier.testTag("...")` (em inglês), em vez de depender de texto: as telas da criança quase não têm texto.
+- Tela alterada que não pôde ser testada no emulador entra em "Telas sem teste de tela" abaixo, para teste futuro.
+- Teste de tela muda só junto com a alteração da tela que o gerou; nunca é contornado (`doc/restricoes.md` §7).
+
+### Telas sem teste de tela
+- (nenhuma ainda)
+
+## Processo (hook e scripts de IA)
+- `bash .claude/hooks/__tests__/bloquear-commit.test.sh`: testes do hook que bloqueia commit direto. Ainda fora do `./gradlew test` (pendência).
+
 ## Motor: casos obrigatórios
 Todos os cenários da tabela de `requisitos.md` mais:
 - Janela só com início; só com fim; ambos; nenhum.

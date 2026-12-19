@@ -48,7 +48,7 @@ Formato: **Contexto → Decisão → Consequências**. Estados: *aceita*, *propo
 ## ADR-013 — Sem exploits, root ou Device Owner · *aceita*
 **Decisão:** apenas permissões concedíveis por ADB comum. Qualquer exceção exige nova ADR e aprovação explícita.
 
-## ADR-014 — Nome e pacote · *pendente*
+## ADR-014 — Nome e pacote · *pendente (pacote resolvido na ADR-017)*
 Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto e atualizar `AGENTS.md`.
 
 ## ADR-015 — Idioma do código e dos comentários · *aceita*
@@ -60,6 +60,33 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Todo teste explica, em comentários, o que verifica e por quê.
 - Documentação, commits, issues e PRs seguem em português.
 **Consequências:** segue a convenção do ecossistema Kotlin/Android; os comentários em português servem de ponte para o dono ler o código; textos de UI ficam separados da lógica, o que facilita revisão e eventual tradução.
+
+## ADR-016 — Configuração de agentes de IA (modelo geral adaptado) · *aceita (regra de ticket substituída pela ADR-018)*
+**Contexto:** o dono adotou o modelo de configuração de IA (geral + mobile Expo) usado em outros projetos. Ele foi escrito para projetos com Jira, `docs/`, Node, Jest e Maestro, e este é um app Kotlin/Android TV pessoal, sem remoto ainda. Entrevista feita em 2026-12-18.
+**Decisão:**
+- `AGENTS.md` continua a fonte única. Ponteiros: `CLAUDE.md` (Claude Code, a única ferramenta usada) e `.cursor/rules/agents.mdc`, mantido para uso futuro.
+- **Sem ticket**: mensagem `tipo(Escopo): descrição no particípio`, sem linha `Jira:`. `aprovar.sh` recebe só o título.
+- **Pasta `doc/`** mantida (não renomeada para `docs/`). Formato de ADRs mantido em vez da lista datada do modelo; regras de processo datadas ficam em `restricoes.md` §7.
+- **Fluxo de commit**: uma branch por tarefa; o implementador faz `git add` e chama `/revisar`; o subagente `revisor-commit` aprova e commita via `scripts/ia/`. Gate do git (`core.hooksPath .githooks`, `ia.gate true`) neste clone. Push e PR só a pedido do dono.
+- **Revisor único**: `doc/ia/revisor.md` junta o checklist do modelo com a revisão de segurança (PIN, manifest, permissões, motor puro, idioma).
+- **Hook do Claude Code em bash + jq** (`.claude/hooks/bloquear-commit.sh`), no lugar da versão em Node, para não exigir Node num projeto Kotlin. Sem jq, o hook avisa e libera; o gate do git continua.
+- **Testes de tela** = Compose UI test no emulador Android TV API 28 (`connectedDebugAndroidTest`). Chave do projeto: **desabilitado**. O Maestro do modelo mobile não é usado (suporte a Android TV NÃO VERIFICADO).
+- **Modelos por papel (Claude Code)**: desenvolvimento, revisão e planejamento com Opus; buscas simples com Haiku. Revisor: `model: opus` em `.claude/agents/revisor-commit.md`.
+- **Exceção à regra 5**: o apelido `leonardo` em `doc/desenvolvedores.md` é versionado, por escolha do dono. E-mail nunca: fica em `doc/desenvolvedores.local.md`, ignorado pelo git.
+**Consequências:** o processo funciona sem Jira, Node ou remoto. A conformidade de Conventional Commits muda de `feat:` para `feat(escopo):`. Testes do hook rodam por script bash, fora do `./gradlew test` (pendência).
+
+## ADR-017 — ID do pacote mantido · *aceita*
+**Contexto:** o projeto foi criado com o ID `com.leonoro.kidsfirelauncher`, que contém o handle público do dono.
+**Decisão:** manter o ID. O dono aceita o handle no repositório público como exceção à regra 5 do `AGENTS.md`. O nome do app continua provisório (ADR-014).
+
+## ADR-018 — Ticket do Jira opcional e revisão automática · *aceita*
+**Contexto:** a ADR-016 definiu "sem ticket". Em 2026-12-19 o dono decidiu criar um quadro no Jira para o projeto. O prefixo ainda não existe.
+**Decisão:**
+- O ticket é **opcional**. Quando o dono passa um ticket na tarefa, a mensagem de commit leva `Jira: <TICKET>` na linha logo abaixo do título, sem linha em branco (formato do modelo geral, seção 5.3).
+- Tarefa com ticket: ao terminar, a IA **chama o revisor automaticamente** (subagente `revisor-commit`, com a delegação do `/revisar`). O ticket informado conta como pedido de revisão e commit.
+- Tarefa sem ticket: segue a ADR-016 (revisão só com `/revisar` ou pedido explícito; mensagem sem linha `Jira:`).
+- `aprovar.sh` continua recebendo só o título; o ticket vai na mensagem.
+**Consequências:** a IA nunca inventa ticket. O revisor reprova se a delegação tiver ticket e a mensagem não tiver a linha `Jira:` correspondente, ou o contrário. Quando o prefixo existir, registrá-lo no `AGENTS.md`.
 
 ## Modelo para novas ADRs
 ```

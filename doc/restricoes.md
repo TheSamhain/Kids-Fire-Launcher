@@ -38,3 +38,10 @@
 ## 6. De UX
 - Telas da criança: sem leitura, alvos grandes, foco visível, poucas opções.
 - Nenhum fluxo trava a criança sem saída: sempre há um estado de bloqueio claro e o caminho ao menu.
+
+## 7. De testes e processo (definidas pelo dono)
+Formato: `- **AAAA-MM-DD** (Origem): texto. Motivo: ...`
+- **2026-12-18** (Desenvolvedor): teste nunca é contornado para passar. Teste que falha não é editado, desativado (`@Ignore`, `assumeTrue`) nem tem asserção ou valor esperado trocado sem aprovação explícita para aquele caso. Falha por outro motivo: a IA para e informa causa provável e opções. Motivo: modelo geral de IA, seção 3.1; o teste do motor é a especificação que o dono lê.
+- **2026-12-18** (Desenvolvedor): nunca remover um teste; alterar teste existente só com permissão explícita do dono. Teste de tela só muda junto com uma solicitação de alteração da tela que o gerou. Motivo: modelo geral, seções 3 e 3.1.
+- **2026-12-18** (Desenvolvedor): nenhuma automação (hook, script, Gradle task, GitHub Actions) dispara teste instrumentado, emulador ou build de teste sem decisão registrada. Motivo: máquina de desenvolvimento com recursos limitados; modelo geral, seção 4.4.
+- **2026-12-18** (Desenvolvedor): o implementador nunca commita; só o subagente revisor, pelos scripts de `scripts/ia/`. Push e PR só a pedido do dono. Motivo: revisão independente amarrada ao conteúdo do stage (ADR-016).

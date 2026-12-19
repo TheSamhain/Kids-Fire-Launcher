@@ -11,6 +11,14 @@ App Android TV (Kotlin) para um **Fire TV Stick 3ª geração (Fire OS 7.7.1.8, 
 
 O repositório é **público**. A segurança não pode depender de segredo.
 
+Testes de tela automáticos: desabilitado
+(Chave do projeto. Valores: habilitado | desabilitado. "Teste de tela" aqui = Compose UI test no emulador, `connectedDebugAndroidTest`. ADR-016.)
+
+## Início de sessão
+1. Rodar `scripts/ia/status.sh` e usar a linha de saída (desenvolvedor e testes de tela). Ela nunca traz e-mail.
+2. Ler `doc/decisoes.md`, `doc/restricoes.md` e `doc/pendencias.md`.
+3. Ler o doc da área da tarefa (lista abaixo).
+
 ## Quem é o dono (muda como você trabalha)
 - Dev experiente em JS/TS/React Native/Expo. **Nunca programou em Kotlin.** O código será escrito quase todo por IA, mas o dono precisa **entender** o que foi feito.
 - Responda e documente (docs, issues, PRs, commits) em **português (pt-BR)**. As regras de idioma do código estão em "Idioma e comentários".
@@ -29,6 +37,8 @@ O repositório é **público**. A segurança não pode depender de segredo.
 - `doc/pendencias.md`: backlog e perguntas em aberto
 - `doc/erros.md`: erros conhecidos e como relatar
 - `doc/fluxo-de-trabalho.md`: como a IA atua neste repo
+- `doc/ia/revisor.md`: checklist único do revisor (commit + segurança)
+- `doc/desenvolvedores.md`: quem usa testes de tela (sem e-mail)
 
 ## Estado atual
 **Fase 0 — Spikes.** Antes de construir o app, valide as duas hipóteses de maior risco (`doc/spikes.md`). Não implemente funcionalidades finais antes de o resultado dos spikes estar registrado.
@@ -38,7 +48,7 @@ O repositório é **público**. A segurança não pode depender de segredo.
 - minSdk 28. Hardware modesto: evite trabalho pesado e alocações no caminho de eventos.
 - Persistência: DataStore (config) e arquivo/Room (log de uso). Sem rede.
 - Módulos: `:core-policy` (Kotlin puro, JVM) e `:app` (Android). Veja `doc/arquitetura.md`.
-- Pacote/ID: `<<DEFINIR na criação do projeto>>`.
+- Pacote/ID: `com.leonoro.kidsfirelauncher` (ADR-017). Nome do app ainda provisório (ADR-014).
 
 ## Comandos (confirmar e ajustar quando o projeto existir)
 - Testes unitários: `./gradlew test` (rápido: `./gradlew :core-policy:test`)
@@ -47,6 +57,8 @@ O repositório é **público**. A segurança não pode depender de segredo.
 - Testes instrumentados: `./gradlew connectedDebugAndroidTest`
 - Instalar no stick: `adb connect <IP>:5555` → `adb install -r app/build/outputs/apk/debug/app-debug.apk`
 - Logs: `adb logcat -s KidLauncher`
+- Status da sessão: `bash scripts/ia/status.sh`
+- Teste do hook do Claude Code: `bash .claude/hooks/__tests__/bloquear-commit.test.sh` (rodar sempre que tocar `.claude/hooks/`)
 
 ## Regras invioláveis
 1. **Motor de política puro**: `:core-policy` não importa `android.*` e recebe o tempo por uma interface `Clock`. Nunca chame `System.currentTimeMillis()` ou `LocalTime.now()` direto no motor.
@@ -67,9 +79,27 @@ O repositório é **público**. A segurança não pode depender de segredo.
 - **Todo teste leva comentários em português** dizendo **o que** verifica e **por que** importa (requisito, cenário ou risco). Formato e exemplo em `doc/testes.md`.
 - Commits, issues, PRs e `doc/` seguem em português.
 
+## Modelos por papel
+- Claude Code: desenvolvimento, revisão e planejamento com **Opus**; buscas e localização de arquivos com **Haiku**.
+- Revisor: `.claude/agents/revisor-commit.md` (`model: opus`). Revisar a escolha a cada troca de versão dos modelos.
+
+## Testes (regras de processo)
+- Toda alteração tem teste automatizado. Feature nova tem teste. Bug: teste que falha antes, passa depois (prova vai na delegação ao revisor).
+- Nunca remover teste. Alterar teste existente só com permissão explícita do dono.
+- Teste nunca é contornado para passar (`doc/restricoes.md` §7): sem `@Ignore`, `assumeTrue`, asserção removida, timeout aumentado ou valor esperado trocado sem aprovação registrada.
+- Teste de tela muda só junto com a alteração da tela que o gerou.
+- Sem pedido, a IA roda só testes de JVM (`./gradlew test`). Teste instrumentado/emulador só a pedido de quem está como "sim" em `doc/desenvolvedores.md`. Nenhuma automação dispara emulador ou build de teste.
+
+## Fluxo de commit
+- Uma tarefa = uma branch própria (`feat/…`, `fix/…`, `docs/…`, `chore/…`, `spike/…`), criada a partir da `main` atualizada.
+- **O implementador nunca commita.** Depois de `git add` só dos arquivos da tarefa, pedir revisão com `/revisar` (Claude Code) ou em sessão separada seguindo `doc/ia/revisor.md`.
+- Só o revisor roda `scripts/ia/aprovar.sh` e `scripts/ia/commit.sh`. O gate `.githooks/pre-commit` bloqueia commit sem aprovação (ative no clone: `git config core.hooksPath .githooks && git config ia.gate true`).
+- Mensagem: `tipo(Escopo): descrição no particípio`, em português, escopo com 4+ caracteres (ex.: `feat(core-policy): adicionada janela geral`).
+- **Ticket do Jira é opcional** (ADR-018). Quando o dono passar um ticket na tarefa, a mensagem leva a linha `Jira: <TICKET>` logo abaixo do título, e **ao terminar a tarefa a IA já chama o revisor** (`revisor-commit`, mesmo fluxo do `/revisar`), sem esperar novo pedido. Sem ticket, a revisão só roda com `/revisar` ou pedido explícito.
+- Push e PR só a pedido do dono.
+
 ## Como trabalhar
 - **Planeje antes de codar** em mudanças no `core-policy`, segurança ou enforcement; mostre o plano e espere aprovação.
-- Um issue = uma branch = um PR pequeno. Commits em Conventional Commits, em português (`feat:`, `fix:`, `docs:`, `test:`).
 - Ao terminar uma tarefa, responda neste formato:
   1. **O que mudou** (arquivos e resumo);
   2. **Por quê** (decisão e alternativas descartadas);

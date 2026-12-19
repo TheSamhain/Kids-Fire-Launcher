@@ -1,7 +1,7 @@
 ---
 name: revisar
 description: Envia a tarefa atual ao revisor independente, que aprova e commita ou reprova com a lista de falhas.
-argument-hint: "[PREFIXO-número] [observações]"
+argument-hint: "[observações]"
 disable-model-invocation: true
 ---
 
@@ -20,15 +20,15 @@ Argumentos recebidos: $ARGUMENTS
 
 ## 2. Verificar
 
-Rode lint, typecheck e os testes relevantes, conforme o `AGENTS.md`. Separe os erros novos dos que já existiam. Não rode Maestro nem gere build de teste.
+Rode `./gradlew test`, o lint e os testes do hook (`bash .claude/hooks/__tests__/bloquear-commit.test.sh`) quando a tarefa tocar `.claude/`, conforme o `AGENTS.md`. Separe os erros novos dos que já existiam. Não rode testes instrumentados (`connectedDebugAndroidTest`), emulador nem `adb` sem pedido do desenvolvedor.
 
 ## 3. Montar a delegação
 
-Preencha todos os campos. O ticket pode vir dos argumentos ou do nome da branch. O que não estiver na conversa nem no repositório, pergunte ao desenvolvedor. Não invente ticket, permissão ou resultado.
+Preencha todos os campos. O ticket do Jira é opcional (ADR-018): use o que o desenvolvedor passou na tarefa ou nos argumentos, ou "nenhum". Nunca invente ticket. O que não estiver na conversa nem no repositório, pergunte ao desenvolvedor. Não invente permissão nem resultado.
 
 ```
 Pedido original:
-Ticket: PREFIXO-
+Ticket: <ticket do Jira> | nenhum
 Tipo e escopo:
 Mensagem de commit proposta:
 Arquivos da tarefa:
@@ -37,7 +37,8 @@ Verificações (comando e resultado):
 Testes alterados e permissão:
 Contornos de teste aprovados (um por contorno):
 Em fix, falha antes e passagem depois:
-Status do Maestro: não solicitado | rodado a pedido de <apelido> | rodado automaticamente
+Impacto em doc/seguranca.md (PIN, acessibilidade, manifest, permissões):
+Status dos testes de tela: não solicitado | rodado a pedido de <apelido> | rodado automaticamente
 ```
 
 Use "nenhum" ou "não se aplica" quando for o caso. Entregue fatos, sem defender a aprovação.
