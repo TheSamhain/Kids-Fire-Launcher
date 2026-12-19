@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Configuração do serviço do Spike 1: só eventos de troca de janela, sem ler o conteúdo
+    da tela (canRetrieveWindowContent=false). notificationTimeout=0 para medir o tempo real.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/spike_accessibility_service_description"
+    android:notificationTimeout="0" />

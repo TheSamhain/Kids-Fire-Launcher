@@ -23,11 +23,11 @@
 - [ ] Incluir o teste do hook (`.claude/hooks/__tests__/bloquear-commit.test.sh`) numa verificação automática (CI ou Gradle task leve), sem disparar emulador. Dono: leonardo
 - [ ] Confirmar na documentação da Atlassian se a integração Jira–GitHub exige a chave do ticket em maiúsculas no nome da branch (ADR-020, hoje NÃO VERIFICADO). Dono: leonardo
 - [ ] O manifest tem `android:allowBackup="true"` (padrão do template). Antes de o PIN existir, decidir entre desligar o backup ou excluir os dados do PIN (`doc/seguranca.md`, regra 4). Dono: leonardo
-- [x] Conferir a tela inicial provisória no emulador e no stick (Spike de ambiente). Dono: leonardo — app aberto nos dois, conforme o dono; Spike 0 registrado em `spikes.md` (2026-12-19)
 - [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`, `connectedDebugAndroidTest`). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
-- [x] Conferir no stick os passos de menu para ativar a depuração ADB no Fire OS 7.7.1.8 e atualizar `doc/desenvolvimento.md` (hoje NÃO VERIFICADO). Dono: leonardo — caminhos confirmados e doc atualizado (2026-12-19)
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
+- [ ] Executar o Spike 1 no stick (instalar o APK de debug, ativar o serviço, rodar os 7 testes de `spikes.md` e registrar o resultado). Dono: leonardo
+- [ ] O manifest mesclado já traz, por dependências transitivas, `ACCESS_NETWORK_STATE` (de `androidx.media3`, puxada pelo `tv-material`) e `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (do `androidx.core`, interna ao app). Não é `INTERNET`, mas não está documentado: decidir se remove com `tools:node="remove"` ou registra em `restricoes.md`. Visto em 2026-12-19. Dono: leonardo
 - [ ] Commit inicial (7a74111) foi feito fora do fluxo do revisor e pegou um estado intermediário da configuração de IA; a branch `chore/KAN-1-configuracao-ia` completa a adaptação. Dono: leonardo
 - [ ] Diferenças em relação ao modelo geral, registradas por não reorganizar: pasta `doc/` (não `docs/`), ADRs em vez de lista datada em `decisoes.md`, `CLAUDE.md` com instruções extras além de `@AGENTS.md`. Dono: leonardo
 

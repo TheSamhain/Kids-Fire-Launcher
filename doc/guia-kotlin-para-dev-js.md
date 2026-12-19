@@ -34,6 +34,8 @@
 - **DataStore**: armazenamento chave-valor tipado (como um `AsyncStorage` melhor).
 - **MediaSession**: como apps de vídeo/áudio expõem estado de reprodução ao sistema.
 - **Gradle**: sistema de build; módulos (`:core-policy`, `:app`) são "pacotes" internos.
+- **Source sets (`src/main`, `src/debug`, `src/test`)**: pastas por variante de build, como arquivos `.dev.ts` que só entram no bundle de desenvolvimento. O que está em `src/debug/` (código, manifest, recursos) só vai para o APK de debug; `src/test/` roda na JVM (como Jest, sem aparelho); `src/androidTest/` roda no emulador.
+- **`testImplementation`**: dependência só de teste, como `devDependencies`; não entra no APK.
 
 ## Ordem sugerida de estudo (≈ 2–3 h antes de revisar código)
 1. Sintaxe básica de Kotlin: `val/var`, funções, `data class`, `when`, nulos (`?`, `?:`).

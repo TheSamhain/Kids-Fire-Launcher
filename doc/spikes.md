@@ -10,7 +10,23 @@ Android Studio instalado; emulador Android TV API 28; "Hello World" rodando no e
 
 **App mínimo:** um serviço que registra no Logcat cada `TYPE_WINDOW_STATE_CHANGED` (pacote e classe) e, quando vê o launcher da Amazon, abre uma `MenuActivity` dummy.
 
-**Ativação (confirmar no aparelho):** `adb shell settings put secure enabled_accessibility_services <pacote>/<classe-do-serviço>` e `adb shell settings put secure accessibility_enabled 1`.
+**Implementado (KAN-2):** `ForegroundWatcherService` em `app/src/debug/` (só existe no APK de debug) e a lógica pura `RedirectDecider` (`app/src/main/.../spike/`, testada na JVM). A `MainActivity` faz o papel do menu dummy. O serviço loga com a tag `KidLauncher`:
+- `window pkg=… cls=… t=…` a cada troca de janela;
+- `screen action=…SCREEN_ON|SCREEN_OFF t=…` para o acordar;
+- `redirect to menu t=…` ao abrir o menu;
+- `service connected|interrupted|destroyed`.
+
+`t` é o relógio monotônico em ms: a diferença entre `window pkg=com.amazon.tv.launcher` e o `window` seguinte do nosso pacote mede o tempo até o menu. O intervalo de espera entre redirecionamentos é 1500 ms (proposta, a medir).
+
+**Ativação (confirmar no aparelho, NÃO VERIFICADO no Fire OS 7.7.1.8):**
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell settings get secure enabled_accessibility_services   # anote: o comando abaixo substitui a lista
+adb shell settings put secure enabled_accessibility_services com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.spike.ForegroundWatcherService
+adb shell settings put secure accessibility_enabled 1
+adb logcat -s KidLauncher
+```
+Para desativar ao fim do spike: `adb shell settings delete secure enabled_accessibility_services` (ou restaurar o valor anotado).
 
 **Testes:**
 1. Home dentro de cada app (Moonfin, Disney+, YouTube).

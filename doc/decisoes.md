@@ -118,6 +118,11 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Cada tarefa continua tendo o próprio commit, com a própria mensagem e ticket.
 **Consequências:** uma branch pode juntar commits de tipos diferentes; o nome da branch deixa de descrever todo o conteúdo. Para tarefas com tickets diferentes, o dono decide quando voltar à `main`.
 
+## ADR-023 — JUnit 4 nos testes de JVM do `:app` · *aceita*
+**Contexto:** o `:app` não tinha biblioteca de teste de JVM e a regra é teste primeiro. O Spike 1 (KAN-2) precisa testar a lógica de redirecionamento sem emulador. Aprovado pelo dono em 2026-12-19.
+**Decisão:** `junit:junit:4.13.2` (versão fixada no catalog) como `testImplementation`. É o padrão dos templates Android e funciona com o runner já usado nos testes de tela.
+**Consequências:** não entra no APK nem muda permissões. O futuro `:core-policy` deve usar a mesma biblioteca, salvo nova ADR.
+
 ## Modelo para novas ADRs
 ```
 ## ADR-0XX — Título · *proposta|aceita|substituída por ADR-0YY*
