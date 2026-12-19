@@ -7,10 +7,11 @@ Formato: **Contexto → Decisão → Consequências**. Estados: *aceita*, *propo
 **Decisão:** app nativo em Kotlin, UI em Compose for TV.
 **Consequências:** acesso direto às APIs necessárias; curva de aprendizado do dono mitigada por `guia-kotlin-para-dev-js.md` e testes legíveis.
 
-## ADR-002 — Fiscal por serviço de acessibilidade, sem trocar o launcher da Amazon · *proposta (Spike 1)*
+## ADR-002 — Fiscal por serviço de acessibilidade, sem trocar o launcher da Amazon · *aceita (Spike 1, 2026-12-19)*
 **Contexto:** launchers customizados foram bloqueados em versões do Fire OS 7 e existe um método de privilégios de sistema que é exploit e pode não valer para a 7.7.1.8.
 **Decisão:** não substituir o launcher. Um `AccessibilityService` observa o primeiro plano e redireciona ao menu do app. Exploits ficam fora do projeto.
 **Consequências:** pode haver piscar da tela da Amazon; depende de o serviço funcionar no aparelho; atualizações do Fire OS podem quebrar o comportamento.
+**Resultado do Spike 1 (aceita pelo dono em 2026-12-19, com ressalvas):** o serviço vê o primeiro plano, reconhece o launcher, recebe `SCREEN_ON/OFF`, redireciona sem loop e sobrevive ao reboot. Ressalvas: redirecionamento de 0,1 a 4,8 s (Home da Amazon visível nesse tempo); force-stop remove o serviço da lista até nova ativação; ao acordar o Fire OS volta ao último app, então o RF-01 reage a `SCREEN_ON`; causa dos 2 reboots da 1ª ativação não verificada. Detalhes em `spikes.md`.
 
 ## ADR-003 — Sem permissão INTERNET · *aceita*
 **Decisão:** o app não pede rede. Repositório público permite a qualquer pessoa verificar isso no manifest.

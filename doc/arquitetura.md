@@ -72,7 +72,7 @@ fun evaluate(config: Config, usage: Usage, ctx: Context, clock: Clock): Decision
 - Mudança de hora (`ACTION_TIME_CHANGED`), data anterior à data do build ou salto negativo → `InvalidClock` → bloqueia.
 
 ## Fluxos principais
-1. **Acordar**: o serviço vê o launcher da Amazon aparecer → o motor decide → abre Wholphin (se permitido) ou bloqueio. *[SPIKE 1: confirmar o evento de "acordar"]*
+1. **Acordar**: o serviço recebe `SCREEN_ON` (o Fire OS volta ao último app, sem passar pela Home da Amazon) → o motor decide → abre Wholphin (se permitido) ou bloqueio. *(Spike 1)*
 2. **Home**: Amazon aparece → redireciona ao `MenuActivity`.
 3. **Voltar no Wholphin**: sai do app → Amazon aparece → redireciona ao `MenuActivity`.
 4. **Troca para app controlado**: tracker informa o pacote; o motor avalia; `Allow`/`Warn`/`Block`.

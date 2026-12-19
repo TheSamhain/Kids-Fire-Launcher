@@ -81,9 +81,10 @@ Próximos passos: Spike 1 (fiscal por acessibilidade), com plano aprovado antes.
 ```
 Spike: 1 — Data: 2026-12-19
 Aparelho/Fire OS: Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (PS7718/5828)
-Resultado: testes 1 a 7 feitos; aprovação da ADR-002 aguarda decisão do dono
-Fontes: log do dono (~/spike1.log, 13:50–14:23) e log da IA via adb (14:28–14:31),
-  ambos com a tag KidLauncher; comandos adb da IA a pedido do dono. Teclas da IA foram
+Resultado: testes 1 a 7 feitos; ADR-002 aceita pelo dono em 2026-12-19, com ressalvas
+Fontes: log do dono (~/spike1.log, 13:50–14:23), log da IA via adb (14:28–14:31),
+  ambos com a tag KidLauncher, e, no teste 6 (14:34), logcat -b all e dumpsys lidos pela
+  IA, sem arquivo salvo; comandos adb da IA a pedido do dono. Teclas da IA foram
   simuladas com `input keyevent` (não é o controle remoto real).
 Evidências:
   - (a) Primeiro plano: o serviço recebe `window pkg=… cls=…` de todos os apps testados
@@ -133,8 +134,8 @@ Surpresas:
   - Latência de até ~4,8 s em 3 de 8 casos medidos, maior que os ~2 s percebidos pelo dono.
 Decisões e ADRs afetadas: ADR-002 segue viável: (a), (b), (c) e (d) funcionam, com
   ressalvas (latência variável, serviço removido no force-stop, Moonfin no Voltar).
-  Teste 6 aprovado (serviço sobrevive ao reboot). Continua "proposta" até a decisão
-  do dono. RF-01 deve usar SCREEN_ON.
+  Teste 6 aprovado (serviço sobrevive ao reboot). ADR-002 aceita pelo dono em
+  2026-12-19, com essas ressalvas. RF-01 deve usar SCREEN_ON.
 Próximos passos: entender os 2 reboots da 1ª tentativa; Voltar no Moonfin pelo controle real; acordar pelo botão de
   ligar real; investigar a latência de ~4,8 s.
 ```

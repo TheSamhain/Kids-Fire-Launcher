@@ -11,13 +11,13 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 ## Requisitos funcionais
 
-**RF-01 Abertura [DECIDIDO]** Quando o stick é ligado ou acordado (a criança aperta o botão de ligar do controle depois da logo da Amazon, inclusive após repouso), o app abre o Wholphin (app principal, ADR-024). [SPIKE 1: como detectar o "acordar"]
+**RF-01 Abertura [DECIDIDO]** Quando o stick é ligado ou acordado (a criança aperta o botão de ligar do controle depois da logo da Amazon, inclusive após repouso), o app abre o Wholphin (app principal, ADR-024). Detecção: `SCREEN_ON` recebido pelo serviço; ao acordar o Fire OS volta ao último app, não à Home da Amazon (Spike 1). Pelo botão de ligar do controle real: NÃO VERIFICADO.
 
-**RF-02 Home/Voltar [DECIDIDO]** Home em qualquer app, ou Voltar na tela inicial do Wholphin, leva ao menu do app (nunca à tela da Amazon). [SPIKE 1]
+**RF-02 Home/Voltar [DECIDIDO]** Home em qualquer app, ou Voltar na tela inicial do Wholphin, leva ao menu do app (nunca à tela da Amazon). Viável pelo Spike 1 (Home e Voltar levam à Home da Amazon, que é redirecionada). Voltar no Moonfin: NÃO VERIFICADO.
 
 **RF-03 Menu [DECIDIDO]** Cards grandes com ícone para Wholphin, Moonfin, Disney+ e YouTube (o Moonfin é app secundário, com as mesmas regras dos outros). Navegação por D-pad com foco bem visível. Sem texto obrigatório. O conjunto de apps é configurável (RF-06).
 
-**RF-04 Sem anúncios da Amazon [DECIDIDO]** A criança não vê o launcher da Amazon em uso normal. Um piscar breve durante o redirecionamento é tolerado (ADR-002), mas deve ser medido no Spike 1.
+**RF-04 Sem anúncios da Amazon [DECIDIDO]** A criança não vê o launcher da Amazon em uso normal. Um piscar breve durante o redirecionamento é tolerado (ADR-002). Medido no Spike 1: de 0,1 a 4,8 s (pendência).
 
 **RF-05 Apps fora da lista [PROPOSTO]** Apps não liberados (Settings, Appstore etc.) são redirecionados ao menu.
 
@@ -49,7 +49,7 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 ## Requisitos não funcionais
 - **RNF-01 Segurança**: `doc/seguranca.md`. Sem `INTERNET`.
-- **RNF-02 Desempenho**: reagir a Home/troca de app em tempo curto (meta: < 500 ms até o redirecionamento) em hardware modesto. Medir no Spike 1.
+- **RNF-02 Desempenho**: reagir a Home/troca de app em tempo curto (meta: < 500 ms até o redirecionamento) em hardware modesto. Spike 1: meta atingida em 2 de 8 casos medidos (0,1 a 4,8 s); pendência.
 - **RNF-03 Robustez**: sobreviver a reboot, a serviço morto e a atualização do Fire OS sem abrir brecha permanente. O uso do dia persiste.
 - **RNF-04 Acessibilidade infantil**: alvos grandes, alto contraste, sem texto nas telas da criança.
 - **RNF-05 Idioma**: PT-BR na tela de configuração do adulto.

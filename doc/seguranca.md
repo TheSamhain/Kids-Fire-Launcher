@@ -13,7 +13,7 @@
 | Ameaça | Mitigação | Risco residual |
 |--------|-----------|----------------|
 | Adivinhar o PIN pelo controle | Hash + bloqueio progressivo persistente (sobrevive a reboot); PIN de 6 dígitos (proposta) | Baixo |
-| Acessar Settings/Appstore/outro app | O fiscal redireciona apps fora da lista | Piscar; depende do Spike 1 |
+| Acessar Settings/Appstore/outro app | O fiscal redireciona apps fora da lista | Piscar de 0,1 a 4,8 s (Spike 1) |
 | Mudar a hora do aparelho | Detectar mudança de hora, data anterior ao build, salto negativo → bloquear | Médio, depende de a hora vir da rede |
 | Matar o serviço de acessibilidade | Falha aberta (Home Amazon) é inofensiva; ativação reforçada por ADB do adulto | Aceito |
 | Desinstalar o app / reset de fábrica | Não é possível impedir sem Device Owner | Aceito, documentado |
