@@ -77,3 +77,39 @@ Decisões e ADRs afetadas: nenhuma. doc/desenvolvimento.md §5 deixou de marcar 
   caminhos como NÃO VERIFICADO.
 Próximos passos: Spike 1 (fiscal por acessibilidade), com plano aprovado antes.
 ```
+
+```
+Spike: 1 — Data: 2026-12-19 (em andamento)
+Aparelho/Fire OS: Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (PS7718/5828)
+Resultado: parcial (testes 1, 4 e 5 feitos; 2, 3, 6 e 7 pendentes)
+Evidências:
+  - Ativação por adb (`settings put secure enabled_accessibility_services …` +
+    `accessibility_enabled 1`) funcionou: log "service connected". Antes, a lista estava vazia.
+  - Pacote/Activity da Home da Amazon: com.amazon.tv.launcher/.ui.HomeActivity_vNext
+    (dumpsys activity). Confirma a constante do RedirectDecider.
+  - Relato do dono, com o serviço ativo: Wholphin, Moonfin, Disney+ e YouTube funcionam
+    normalmente; Home leva à tela da Amazon e o nosso app abre em no máximo ~2 s.
+    Abrir as configurações da Amazon também abre o nosso app.
+  - Appstore, Pluto TV, navegador etc. não são redirecionados: esperado, o protótipo só
+    redireciona o launcher (bloquear apps fora da lista é papel do motor, M2).
+  - Relato do dono: nenhum loop percebido (não conferido no log; a IA não viu logs da
+    2ª ativação).
+Surpresas:
+  - 1ª tentativa (IA, via adb): o serviço conectou, mas não registrou nenhuma troca de
+    janela; o stick reiniciou duas vezes em ~2 min e a ativação foi desfeita (lista vazia,
+    accessibility_enabled 0). Dropbox: SYSTEM_TOMBSTONE às 12:39:32 e 12:39:35 (mesmo
+    segundo em que a IA abriu o Moonfin, mas o processo do tombstone não foi identificado:
+    relação NÃO VERIFICADA) e SYSTEM_BOOT às 12:41 e 12:42. Log do sistema cita
+    FireOsRescuePartyAccessibilityMonitor. A config do RescueParty no logcat tem
+    RESCUEPARTY_ENABLED=true e RESCUE_LEVELS com FACTORY_RESET; o que dispara a escalada
+    no Fire OS é NÃO VERIFICADO. Causa dos reboots NÃO VERIFICADA. Na 2ª ativação (dono) não houve reboot.
+  - Configurações da Amazon redirecionam: provavelmente pertencem ao pacote do launcher.
+    NÃO VERIFICADO (conferir `window pkg=` no log).
+Decisões e ADRs afetadas: ADR-002 segue viável pelo relato do dono (itens a, b e d
+  parecem funcionar, sem confirmação em log); continua "proposta" até os testes
+  pendentes e a conferência do log.
+Próximos passos: teste 3 (acordar do repouso, item c); 2 (Voltar na raiz de cada app);
+  6 (reiniciar o stick: o serviço volta sozinho?); 7 (matar o app); conferir no log o
+  pacote das configurações e o tempo exato até o menu; investigar os reboots antes de
+  repetir ativações por adb.
+```
