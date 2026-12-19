@@ -103,6 +103,7 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Branch local criada sem a chave é renomeada (`git branch -m`) antes do primeiro push. Branch já publicada não é renomeada sem perguntar ao dono.
 - A linha `Jira: KAN-<número>` da mensagem de commit (ADR-018) continua obrigatória quando houver ticket; branch e commit levam a mesma chave.
 **Consequências:** o revisor reprova tarefa com ticket em branch sem a chave, salvo branch anterior ao ticket explicada na delegação. A exigência de maiúsculas pela integração é **NÃO VERIFICADO** (pendência). A branch desta tarefa foi renomeada de `docs/kan-1-desenvolvimento` para `docs/KAN-1-desenvolvimento`; `chore/configuracao-ia` é anterior ao quadro e fica como está.
+**Atualização (2026-12-19):** a pedido do dono, `chore/configuracao-ia` também foi renomeada, para `chore/KAN-1-configuracao-ia` (nunca publicada). O commit 618e73b continua sem a linha `Jira:`, porque foi feito antes de o quadro existir.
 
 ## Modelo para novas ADRs
 ```
