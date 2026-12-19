@@ -15,8 +15,8 @@ Argumentos recebidos: $ARGUMENTS
 
 - Rode `git status --short`, `git branch --show-current` e `git diff HEAD`.
 - Sem mudanças: informe e pare.
-- Na branch principal: pare e proponha o nome de uma branch própria: `tipo/KAN-<número>-descricao-curta` com ticket (chave em maiúsculas), ou `tipo/descricao-curta` sem ticket (ADR-020).
-- Com ticket e branch sem a chave: avise e proponha renomear com `git branch -m` se a branch ainda não foi enviada ao remoto; se já foi, pergunte ao desenvolvedor.
+- Na branch principal: pare e proponha o nome de uma branch própria: `tipo/KAN-<número>/descricao-curta` com ticket (chave em maiúsculas), ou `tipo/descricao-curta` sem ticket (ADR-021).
+- Com ticket e branch fora desse formato: avise e proponha renomear com `git branch -m` se a branch ainda não foi enviada ao remoto; se já foi, pergunte ao desenvolvedor.
 - Coloque em stage somente os arquivos da tarefa, um a um, sem `git add -A` nem `git add .`. Se houver mudanças de outra tarefa ou de origem incerta, pergunte antes de incluir.
 
 ## 2. Verificar

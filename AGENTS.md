@@ -92,7 +92,7 @@ Testes de tela automáticos: desabilitado
 - Sem pedido, a IA roda só testes de JVM (`./gradlew test`). Teste instrumentado/emulador só a pedido de quem está como "sim" em `doc/desenvolvedores.md`. Nenhuma automação dispara emulador ou build de teste.
 
 ## Fluxo de commit
-- Uma tarefa = uma branch própria (`feat/…`, `fix/…`, `docs/…`, `chore/…`, `spike/…`), criada a partir da `main` atualizada. **Com ticket, a chave vem logo após o tipo, em maiúsculas**: `feat/KAN-12-janela-geral` (ADR-020, para a integração Jira–GitHub). Sem ticket: `tipo/descricao-curta`.
+- Uma tarefa = uma branch própria (`feat/…`, `fix/…`, `docs/…`, `chore/…`, `spike/…`), criada a partir da `main` atualizada. **Formato `tipo/ticket/descricao`**, com a chave em maiúsculas: `feat/KAN-12/janela-geral` (ADR-021, para a integração Jira–GitHub). Sem ticket: `tipo/descricao-curta`.
 - **O implementador nunca commita.** Depois de `git add` só dos arquivos da tarefa, pedir revisão com `/revisar` (Claude Code) ou em sessão separada seguindo `doc/ia/revisor.md`.
 - Só o revisor roda `scripts/ia/aprovar.sh` e `scripts/ia/commit.sh`. O gate `.githooks/pre-commit` bloqueia commit sem aprovação (ative no clone: `git config core.hooksPath .githooks && git config ia.gate true`).
 - Mensagem: `tipo(Escopo): descrição no particípio`, em português, escopo com 4+ caracteres (ex.: `feat(core-policy): adicionada janela geral`).
