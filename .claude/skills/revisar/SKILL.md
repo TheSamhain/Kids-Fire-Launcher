@@ -1,0 +1,52 @@
+---
+name: revisar
+description: Envia a tarefa atual ao revisor independente, que aprova e commita ou reprova com a lista de falhas.
+argument-hint: "[PREFIXO-número] [observações]"
+disable-model-invocation: true
+---
+
+# /revisar
+
+Prepare a entrega da tarefa atual e delegue ao subagente `revisor-commit`. Você é o implementador: não aprove, não commite e não faça push.
+
+Argumentos recebidos: $ARGUMENTS
+
+## 1. Conferir o estado
+
+- Rode `git status --short`, `git branch --show-current` e `git diff HEAD`.
+- Sem mudanças: informe e pare.
+- Na branch principal: pare e proponha o nome de uma branch própria.
+- Coloque em stage somente os arquivos da tarefa, um a um, sem `git add -A` nem `git add .`. Se houver mudanças de outra tarefa ou de origem incerta, pergunte antes de incluir.
+
+## 2. Verificar
+
+Rode lint, typecheck e os testes relevantes, conforme o `AGENTS.md`. Separe os erros novos dos que já existiam. Não rode Maestro nem gere build de teste.
+
+## 3. Montar a delegação
+
+Preencha todos os campos. O ticket pode vir dos argumentos ou do nome da branch. O que não estiver na conversa nem no repositório, pergunte ao desenvolvedor. Não invente ticket, permissão ou resultado.
+
+```
+Pedido original:
+Ticket: PREFIXO-
+Tipo e escopo:
+Mensagem de commit proposta:
+Arquivos da tarefa:
+Decisões:
+Verificações (comando e resultado):
+Testes alterados e permissão:
+Contornos de teste aprovados (um por contorno):
+Em fix, falha antes e passagem depois:
+Status do Maestro: não solicitado | rodado a pedido de <apelido> | rodado automaticamente
+```
+
+Use "nenhum" ou "não se aplica" quando for o caso. Entregue fatos, sem defender a aprovação.
+
+## 4. Delegar
+
+Chame o subagente `revisor-commit` com a delegação e aguarde o resultado. Não revise em paralelo nem altere o stage enquanto ele trabalha.
+
+## 5. Encerrar
+
+- **Aprovado:** informe o hash e a mensagem do commit.
+- **Reprovado:** mostre as falhas. Corrija as que estão no escopo da tarefa, refaça as verificações, atualize o stage e delegue de novo. Se a correção exigir decisão, mudança de teste existente ou arquivo fora do escopo, pergunte antes.

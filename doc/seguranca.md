@@ -1,0 +1,46 @@
+# Segurança
+
+## Modelo de ameaças
+**O que protegemos:** o controle de tempo e de apps definido pelo adulto; a configuração; o PIN.
+
+**Quem pode tentar burlar:**
+- A criança (hoje não lê; no futuro pode aprender, ou ver um tutorial).
+- Outra criança/visita com acesso ao controle.
+- Quem lê o código público (não é atacante da criança, mas não pode ganhar vantagem pelo código).
+
+**Ameaças e mitigações**
+
+| Ameaça | Mitigação | Risco residual |
+|--------|-----------|----------------|
+| Adivinhar o PIN pelo controle | Hash + bloqueio progressivo persistente (sobrevive a reboot); PIN de 6 dígitos (proposta) | Baixo |
+| Acessar Settings/Appstore/outro app | O fiscal redireciona apps fora da lista | Piscar; depende do Spike 1 |
+| Mudar a hora do aparelho | Detectar mudança de hora, data anterior ao build, salto negativo → bloquear | Médio, depende de a hora vir da rede |
+| Matar o serviço de acessibilidade | Falha aberta (Home Amazon) é inofensiva; ativação reforçada por ADB do adulto | Aceito |
+| Desinstalar o app / reset de fábrica | Não é possível impedir sem Device Owner | Aceito, documentado |
+| ADB de rede aberto na LAN | ADB desligado após a configuração | Baixo |
+| Segredos no repositório público | Sem segredos; secret scanning ativo; keystore fora do repo | Baixo |
+| Dependência maliciosa | Poucas dependências, versões fixas, revisão humana | Baixo |
+| IA introduz brecha | Plano + revisão humana + segundo agente revisor + CI | Médio, requer disciplina |
+
+**Disponibilidade também é segurança:** o pior bug é trancar a TV por engano ou deixá-la livre. Daí os testes de motor e a falha segura (ADR-007).
+
+## Especificação do PIN
+- 6 dígitos (4 permitido só por decisão do dono) [PROPOSTO].
+- Hash com `PBKDF2WithHmacSHA256`, salt aleatório por instalação; iterações calibradas no stick (alvo < 500 ms por verificação).
+- Opcional: vincular o hash a uma chave do Android Keystore.
+- Bloqueio progressivo: após 5 erros, 30 s, dobrando a cada nova rodada; contador **persistente**, medido com relógio monotônico e relógio de parede.
+- Nunca em log, nunca em backup exportado, nunca em mensagem de erro.
+- Troca de PIN exige o PIN atual.
+
+## Repositório público: checklist
+- [ ] Sem keystore, senhas, tokens, IPs, nomes, dados da família.
+- [ ] `.gitignore` cobre `*.jks`, `*.keystore`, `local.properties`, `.env`.
+- [ ] Secret scanning e push protection ativos no GitHub.
+- [ ] Dependabot e revisão de dependências.
+- [ ] Branch protection: `main` exige CI verde e PR.
+- [ ] Manifest sem `INTERNET` (verificado em CI, ver `testes.md`).
+- [ ] `SECURITY.md` explicando como reportar vulnerabilidade.
+- [ ] APK de release assinado localmente; chave nunca no repositório.
+
+## Revisão de segurança (quando tocar PIN, manifest, serviços)
+Perguntas obrigatórias: o PIN aparece em algum log ou estado? Alguma permissão nova? Existe caminho para a criança chegar a Settings/Appstore? O que acontece se o serviço morrer, o relógio mudar ou o armazenamento corromper?

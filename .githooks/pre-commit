@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Gate de commit para agentes de IA. Só age quando a clone tem: git config ia.gate true
+[[ "$(git config --get ia.gate)" == "true" ]] || exit 0
+aprov="$(git rev-parse --git-dir)/ia-aprovacao"
+if [[ -f "$aprov" && "$(sed -n 1p "$aprov")" == "$(git write-tree)" ]]; then
+  exit 0
+fi
+echo "commit bloqueado pelo gate de IA: falta aprovação do revisor para este stage. Use scripts/ia/commit.sh após scripts/ia/aprovar.sh." >&2
+exit 1
