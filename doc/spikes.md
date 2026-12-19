@@ -46,4 +46,18 @@ Próximos passos:
 ```
 
 ## Resultados
-_Nenhum spike executado ainda._
+
+```
+Spike: 0 — Data: 2026-12-19
+Aparelho/Fire OS: Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (confirmado em Sobre)
+Resultado: aprovado
+Evidências: app debug (tela inicial provisória) instalado por adb e aberto no stick real;
+  também abriu no emulador Android TV API 28. Na primeira conexão adb, a TV mostrou o
+  aviso para permitir a depuração (aceito). Relato do dono. Testes de tela
+  (HomeScreenTest) ainda não rodados: pendência em pendencias.md.
+Surpresas: nenhuma. Os caminhos de menu para ativar a Depuração ADB e achar o IP
+  bateram com os documentados.
+Decisões e ADRs afetadas: nenhuma. doc/desenvolvimento.md §5 deixou de marcar os
+  caminhos como NÃO VERIFICADO.
+Próximos passos: Spike 1 (fiscal por acessibilidade), com plano aprovado antes.
+```
