@@ -21,9 +21,7 @@
 
 ## Configuração de IA (ADR-016)
 - [ ] Incluir o teste do hook (`.claude/hooks/__tests__/bloquear-commit.test.sh`) numa verificação automática (CI ou Gradle task leve), sem disparar emulador. Dono: leonardo
-- [x] O hook depende de `jq` na máquina; documentar no setup. Resolvido em 2026-12-19 (KAN-1): `jq` listado no setup de `doc/desenvolvimento.md`.
-- [x] Registrar no `AGENTS.md` o prefixo do quadro do Jira quando ele for criado (ADR-018). Dono: leonardo. Resolvido em 2026-12-19: prefixo KAN registrado no `AGENTS.md`, no checklist do revisor, no subagente e na skill.
-- [x] Criar `doc/desenvolvimento.md` (setup, comandos, gate do git) previsto no modelo geral. Resolvido em 2026-12-19 (KAN-1): criado com setup, clone, comandos, emulador, deploy no stick e variáveis de ambiente.
+- [ ] Confirmar na documentação da Atlassian se a integração Jira–GitHub exige a chave do ticket em maiúsculas no nome da branch (ADR-020, hoje NÃO VERIFICADO). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Conferir no stick os passos de menu para ativar a depuração ADB no Fire OS 7.7.1.8 e atualizar `doc/desenvolvimento.md` (hoje NÃO VERIFICADO). Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo

@@ -96,6 +96,14 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Item aberto (`[ ]`) continua não podendo ser apagado: só sai depois de passar por `[x]`.
 **Consequências:** o histórico de cada pendência fica no git (`git log -p doc/pendencias.md`). O revisor reprova a remoção de item que não estava `[x]` no `HEAD`, e reprova commit que deixa no arquivo um `[x]` herdado do `HEAD`.
 
+## ADR-020 — Ticket do Jira no nome da branch · *aceita*
+**Contexto:** o dono quer integrar o Jira (quadro KAN) ao GitHub no futuro. A integração liga branches, commits e PRs ao ticket pela chave no nome. Decidido em 2026-12-19.
+**Decisão:**
+- Sempre que houver ticket, a branch se chama `tipo/KAN-<número>-descricao-curta`, com a chave **em maiúsculas** logo após o tipo (ex.: `feat/KAN-12-janela-geral`). Sem ticket: `tipo/descricao-curta`.
+- Branch local criada sem a chave é renomeada (`git branch -m`) antes do primeiro push. Branch já publicada não é renomeada sem perguntar ao dono.
+- A linha `Jira: KAN-<número>` da mensagem de commit (ADR-018) continua obrigatória quando houver ticket; branch e commit levam a mesma chave.
+**Consequências:** o revisor reprova tarefa com ticket em branch sem a chave, salvo branch anterior ao ticket explicada na delegação. A exigência de maiúsculas pela integração é **NÃO VERIFICADO** (pendência). A branch desta tarefa foi renomeada de `docs/kan-1-desenvolvimento` para `docs/KAN-1-desenvolvimento`; `chore/configuracao-ia` é anterior ao quadro e fica como está.
+
 ## Modelo para novas ADRs
 ```
 ## ADR-0XX — Título · *proposta|aceita|substituída por ADR-0YY*
