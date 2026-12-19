@@ -88,6 +88,14 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - `aprovar.sh` continua recebendo só o título; o ticket vai na mensagem.
 **Consequências:** a IA nunca inventa ticket. O revisor reprova se a delegação tiver ticket e a mensagem não tiver a linha `Jira:` correspondente, ou o contrário. Quando o prefixo existir, registrá-lo no `AGENTS.md`.
 
+## ADR-019 — Pendências concluídas saem no commit seguinte · *aceita*
+**Contexto:** o modelo geral (seção 6) diz que `pendencias.md` "nunca diminui nem é apagada": item resolvido fica `[x]` para sempre. O dono prefere a lista enxuta; o histórico já fica no git. Decidido em 2026-12-19 (KAN-1).
+**Decisão:** sobrepõe a regra do modelo geral, seção 6, para `doc/pendencias.md` (sobreposição permitida pela seção 4.5 do modelo).
+- Item concluído é marcado `[x]` com o que foi feito e a data, no commit da tarefa que o resolveu.
+- No **próximo commit** (de qualquer tarefa), todo item que já estava `[x]` no `HEAD` é removido.
+- Item aberto (`[ ]`) continua não podendo ser apagado: só sai depois de passar por `[x]`.
+**Consequências:** o histórico de cada pendência fica no git (`git log -p doc/pendencias.md`). O revisor reprova a remoção de item que não estava `[x]` no `HEAD`, e reprova commit que deixa no arquivo um `[x]` herdado do `HEAD`.
+
 ## Modelo para novas ADRs
 ```
 ## ADR-0XX — Título · *proposta|aceita|substituída por ADR-0YY*

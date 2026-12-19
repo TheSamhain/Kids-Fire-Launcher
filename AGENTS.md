@@ -37,6 +37,7 @@ Testes de tela automáticos: desabilitado
 - `doc/pendencias.md`: backlog e perguntas em aberto
 - `doc/erros.md`: erros conhecidos e como relatar
 - `doc/fluxo-de-trabalho.md`: como a IA atua neste repo
+- `doc/desenvolvimento.md`: setup da máquina, clone, comandos, emulador e deploy no stick
 - `doc/ia/revisor.md`: checklist único do revisor (commit + segurança)
 - `doc/desenvolvedores.md`: quem usa testes de tela (sem e-mail)
 
@@ -95,7 +96,7 @@ Testes de tela automáticos: desabilitado
 - **O implementador nunca commita.** Depois de `git add` só dos arquivos da tarefa, pedir revisão com `/revisar` (Claude Code) ou em sessão separada seguindo `doc/ia/revisor.md`.
 - Só o revisor roda `scripts/ia/aprovar.sh` e `scripts/ia/commit.sh`. O gate `.githooks/pre-commit` bloqueia commit sem aprovação (ative no clone: `git config core.hooksPath .githooks && git config ia.gate true`).
 - Mensagem: `tipo(Escopo): descrição no particípio`, em português, escopo com 4+ caracteres (ex.: `feat(core-policy): adicionada janela geral`).
-- **Ticket do Jira é opcional** (ADR-018). Quando o dono passar um ticket na tarefa, a mensagem leva a linha `Jira: <TICKET>` logo abaixo do título, e **ao terminar a tarefa a IA já chama o revisor** (`revisor-commit`, mesmo fluxo do `/revisar`), sem esperar novo pedido. Sem ticket, a revisão só roda com `/revisar` ou pedido explícito.
+- **Ticket do Jira é opcional** (ADR-018). Quando o dono passar um ticket na tarefa, a mensagem leva a linha `Jira: KAN-<número>` logo abaixo do título (prefixo do quadro: **KAN**), e **ao terminar a tarefa a IA já chama o revisor** (`revisor-commit`, mesmo fluxo do `/revisar`), sem esperar novo pedido. Sem ticket, a revisão só roda com `/revisar` ou pedido explícito.
 - Push e PR só a pedido do dono.
 
 ## Como trabalhar
@@ -104,7 +105,7 @@ Testes de tela automáticos: desabilitado
   1. **O que mudou** (arquivos e resumo);
   2. **Por quê** (decisão e alternativas descartadas);
   3. **Como verificar** (testes e passos no aparelho);
-  4. **Riscos/pendências** (e atualize `doc/pendencias.md`);
+  4. **Riscos/pendências** (e atualize `doc/pendencias.md`; itens `[x]` herdados saem no commit seguinte, ADR-019);
   5. **Docs atualizadas** (ou "nenhuma, porque…").
 - Nunca rode `adb` no aparelho real, faça push ou altere `main` sem pedido explícito do dono.
 - Se uma decisão mudar, registre uma nova ADR em `doc/decisoes.md` em vez de editar em silêncio.

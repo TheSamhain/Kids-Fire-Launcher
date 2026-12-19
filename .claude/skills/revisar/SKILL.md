@@ -28,7 +28,7 @@ Preencha todos os campos. O ticket do Jira é opcional (ADR-018): use o que o de
 
 ```
 Pedido original:
-Ticket: <ticket do Jira> | nenhum
+Ticket: KAN-<número> | nenhum
 Tipo e escopo:
 Mensagem de commit proposta:
 Arquivos da tarefa:

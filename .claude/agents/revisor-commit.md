@@ -26,7 +26,7 @@ Você é o revisor independente deste projeto e não escreveu o código em revis
   msg="$(git rev-parse --git-dir)/ia-mensagem"
   cat > "$msg" <<'MSG'
   tipo(Escopo): descrição no particípio
-  Jira: <TICKET>   (só se a delegação trouxer ticket; senão, remova esta linha)
+  Jira: KAN-<número>   (só se a delegação trouxer ticket; senão, remova esta linha)
 
   Co-Authored-By: Claude <noreply@anthropic.com>
   MSG
