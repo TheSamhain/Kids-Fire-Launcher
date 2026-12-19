@@ -79,37 +79,54 @@ Próximos passos: Spike 1 (fiscal por acessibilidade), com plano aprovado antes.
 ```
 
 ```
-Spike: 1 — Data: 2026-12-19 (em andamento)
+Spike: 1 — Data: 2026-12-19
 Aparelho/Fire OS: Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (PS7718/5828)
-Resultado: parcial (testes 1, 4 e 5 feitos; 2, 3, 6 e 7 pendentes)
+Resultado: parcial (testes 1, 2, 3, 4, 5 e 7 feitos; 6, reiniciar o stick, pendente)
+Fontes: log do dono (~/spike1.log, 13:50–14:23) e log da IA via adb (14:28–14:31),
+  ambos com a tag KidLauncher; comandos adb da IA a pedido do dono. Teclas da IA foram
+  simuladas com `input keyevent` (não é o controle remoto real).
 Evidências:
-  - Ativação por adb (`settings put secure enabled_accessibility_services …` +
-    `accessibility_enabled 1`) funcionou: log "service connected". Antes, a lista estava vazia.
-  - Pacote/Activity da Home da Amazon: com.amazon.tv.launcher/.ui.HomeActivity_vNext
-    (dumpsys activity). Confirma a constante do RedirectDecider.
-  - Relato do dono, com o serviço ativo: Wholphin, Moonfin, Disney+ e YouTube funcionam
-    normalmente; Home leva à tela da Amazon e o nosso app abre em no máximo ~2 s.
-    Abrir as configurações da Amazon também abre o nosso app.
-  - Appstore, Pluto TV, navegador etc. não são redirecionados: esperado, o protótipo só
-    redireciona o launcher (bloquear apps fora da lista é papel do motor, M2).
-  - Relato do dono: nenhum loop percebido (não conferido no log; a IA não viu logs da
-    2ª ativação).
+  - (a) Primeiro plano: o serviço recebe `window pkg=… cls=…` de todos os apps testados
+    (Wholphin, Moonfin, Disney+, YouTube, Settings, launcher). Às vezes vem pkg=null.
+  - (b) Launcher: com.amazon.tv.launcher/.ui.HomeActivity_vNext, confirmado no log e no
+    dumpsys. Em 7 de 9 aparições há um 2º evento, 0,15–1,1 s depois; o intervalo de
+    espera (1500 ms) descartou o 2º em todos esses casos, e não houve loop.
+  - (d) Redirecionamento: 9 redirects, 8 medidos (de `redirect to menu` até a 1ª janela
+    do nosso pacote): 0,12 / 0,33 / 0,89 / 0,98 / 1,52 s em 5 casos e 4,57 / 4,82 / 4,84 s
+    em 3. Enquanto isso a Home da Amazon fica visível (piscar do RF-04). Num caso
+    (13:50:38, log do dono) o redirect foi pedido mas o Disney+ abriu logo depois e o
+    nosso app não apareceu; causa NÃO VERIFICADA (o dono pode ter escolhido o app antes).
+  - Teste 1 (Home dentro dos apps) e 2 (Voltar na raiz): Disney+ (dono), Wholphin
+    (2 Voltar, menu em 1,5 s) e YouTube (3 Voltar, menu em ~1 s) voltam ao nosso app.
+    Moonfin não saiu com 4 Voltar via adb (NÃO VERIFICADO se pede confirmação de saída).
+  - Teste 4: Settings é com.amazon.tv.settings.v2; ao abrir, a Home da Amazon aparece em
+    ~1 s e o redirect acontece por ela. Appstore, Pluto TV e navegador não redirecionam:
+    esperado (só o launcher é redirecionado; lista de apps é papel do motor, M2).
+  - Teste 3 / (c) Acordar: SCREEN_OFF e SCREEN_ON chegam ao serviço. Com o Wholphin na
+    frente, KEYCODE_SLEEP → Asleep → KEYCODE_WAKEUP: o Fire OS volta ao último app
+    (Wholphin), sem passar pela Home da Amazon. Logo, o RF-01 precisa reagir ao
+    SCREEN_ON (abrir o Wholphin), não ao launcher. O dono esperou vários minutos e o stick
+    não entrou em repouso sozinho.
+  - Teste 7 (matar o app com force-stop): a Home da Amazon aparece (falha aberta, ADR-007)
+    e o Fire OS **remove o serviço da lista** (enabled_accessibility_services vazio,
+    accessibility_enabled 0): ele não volta sozinho, só com nova ativação.
 Surpresas:
   - 1ª tentativa (IA, via adb): o serviço conectou, mas não registrou nenhuma troca de
     janela; o stick reiniciou duas vezes em ~2 min e a ativação foi desfeita (lista vazia,
-    accessibility_enabled 0). Dropbox: SYSTEM_TOMBSTONE às 12:39:32 e 12:39:35 (mesmo
-    segundo em que a IA abriu o Moonfin, mas o processo do tombstone não foi identificado:
-    relação NÃO VERIFICADA) e SYSTEM_BOOT às 12:41 e 12:42. Log do sistema cita
-    FireOsRescuePartyAccessibilityMonitor. A config do RescueParty no logcat tem
+    accessibility_enabled 0). Dropbox: SYSTEM_TOMBSTONE às 12:39:32 (mesmo segundo em
+    que a IA abriu o Moonfin) e às 12:39:35 (3 s depois); processos não identificados,
+    relação com o Moonfin NÃO VERIFICADA; SYSTEM_BOOT às 12:41 e 12:42. Log do sistema
+    cita FireOsRescuePartyAccessibilityMonitor. A config do RescueParty no logcat tem
     RESCUEPARTY_ENABLED=true e RESCUE_LEVELS com FACTORY_RESET; o que dispara a escalada
-    no Fire OS é NÃO VERIFICADO. Causa dos reboots NÃO VERIFICADA. Na 2ª ativação (dono) não houve reboot.
-  - Configurações da Amazon redirecionam: provavelmente pertencem ao pacote do launcher.
-    NÃO VERIFICADO (conferir `window pkg=` no log).
-Decisões e ADRs afetadas: ADR-002 segue viável pelo relato do dono (itens a, b e d
-  parecem funcionar, sem confirmação em log); continua "proposta" até os testes
-  pendentes e a conferência do log.
-Próximos passos: teste 3 (acordar do repouso, item c); 2 (Voltar na raiz de cada app);
-  6 (reiniciar o stick: o serviço volta sozinho?); 7 (matar o app); conferir no log o
-  pacote das configurações e o tempo exato até o menu; investigar os reboots antes de
-  repetir ativações por adb.
+    no Fire OS é NÃO VERIFICADO. Causa dos reboots NÃO VERIFICADA. Nas ativações
+    seguintes (dono e IA, 14:28) não houve reboot.
+  - Após um KEYCODE_SLEEP com o nosso app na frente, a tela religou sozinha em ~6 s
+    (SCREEN_ON sem WAKEUP). Causa NÃO VERIFICADA.
+  - Latência de até ~4,8 s em 3 de 8 casos medidos, maior que os ~2 s percebidos pelo dono.
+Decisões e ADRs afetadas: ADR-002 segue viável: (a), (b), (c) e (d) funcionam, com
+  ressalvas (latência variável, serviço removido no force-stop, Moonfin no Voltar).
+  Continua "proposta" até o teste 6 e a decisão do dono. RF-01 deve usar SCREEN_ON.
+Próximos passos: teste 6 (reiniciar o stick: o serviço volta sozinho?) só depois de
+  entender os reboots; Voltar no Moonfin pelo controle real; acordar pelo botão de
+  ligar real; investigar a latência de ~4,8 s.
 ```

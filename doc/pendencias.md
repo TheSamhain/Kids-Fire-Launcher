@@ -26,7 +26,9 @@
 - [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`, `connectedDebugAndroidTest`). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
-- [ ] Executar o Spike 1 no stick (instalar o APK de debug, ativar o serviço, rodar os 7 testes de `spikes.md` e registrar o resultado). Dono: leonardo. Parcial em 2026-12-19: faltam os testes 2, 3, 6 e 7.
+- [ ] Executar o Spike 1 no stick (instalar o APK de debug, ativar o serviço, rodar os 7 testes de `spikes.md` e registrar o resultado). Dono: leonardo. Parcial em 2026-12-19: falta o teste 6 (reiniciar o stick) e conferir Voltar no Moonfin e o botão de ligar pelo controle real.
+- [ ] Spike 1: o force-stop do app remove o serviço de acessibilidade da lista e ele não volta sozinho. Decidir como o adulto percebe e reativa (ex.: aviso na tela de configurações) antes do M2. Dono: leonardo
+- [ ] Spike 1: redirecionamento levou ~4,8 s em 3 de 8 casos medidos (Home da Amazon visível). Investigar antes do M2 (RF-04). Dono: leonardo
 - [ ] Investigar os 2 reboots da 1ª ativação do serviço por adb no Spike 1 (RescueParty do Fire OS ativo, com escalada até reset de fábrica). Até lá, evitar ativar e desativar o serviço repetidas vezes. Dono: leonardo
 - [ ] O manifest mesclado já traz, por dependências transitivas, `ACCESS_NETWORK_STATE` (de `androidx.media3`, puxada pelo `tv-material`) e `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (do `androidx.core`, interna ao app). Não é `INTERNET`, mas não está documentado: decidir se remove com `tools:node="remove"` ou registra em `restricoes.md`. Visto em 2026-12-19. Dono: leonardo
 - [ ] Commit inicial (7a74111) foi feito fora do fluxo do revisor e pegou um estado intermediário da configuração de IA; a branch `chore/KAN-1-configuracao-ia` completa a adaptação. Dono: leonardo
