@@ -8,7 +8,7 @@ O app **não substitui** o launcher da Amazon (ADR-002). Ele é um **fiscal**: u
 ## Visão geral
 
 ```
- Controle remoto ─► Fire OS ─► apps: Moonfin | Disney+ | YouTube | Launcher Amazon | Settings
+ Controle remoto ─► Fire OS ─► apps: Wholphin | Moonfin | Disney+ | YouTube | Launcher Amazon | Settings
                                       │ eventos de janela
                                       ▼
                         ┌────────────────────────────┐
@@ -72,9 +72,9 @@ fun evaluate(config: Config, usage: Usage, ctx: Context, clock: Clock): Decision
 - Mudança de hora (`ACTION_TIME_CHANGED`), data anterior à data do build ou salto negativo → `InvalidClock` → bloqueia.
 
 ## Fluxos principais
-1. **Acordar**: o serviço vê o launcher da Amazon aparecer → o motor decide → abre Moonfin (se permitido) ou bloqueio. *[SPIKE 1: confirmar o evento de "acordar"]*
+1. **Acordar**: o serviço vê o launcher da Amazon aparecer → o motor decide → abre Wholphin (se permitido) ou bloqueio. *[SPIKE 1: confirmar o evento de "acordar"]*
 2. **Home**: Amazon aparece → redireciona ao `MenuActivity`.
-3. **Voltar no Moonfin**: sai do app → Amazon aparece → redireciona ao `MenuActivity`.
+3. **Voltar no Wholphin**: sai do app → Amazon aparece → redireciona ao `MenuActivity`.
 4. **Troca para app controlado**: tracker informa o pacote; o motor avalia; `Allow`/`Warn`/`Block`.
 5. **Tempo acabou**: `Block` → `BlockActivity` por cima, ou `AllowUntilContentEnds` se aplicável.
 6. **Adulto**: gesto oculto → `PinScreen` → `SettingsActivity` ou prorrogação.
@@ -94,4 +94,4 @@ Preferir `BlockActivity` trazida ao primeiro plano; se for preciso cobrir um app
 ```
 
 ## O que ainda é incerto
-Evento de wake; flicker do redirecionamento; leitura de reprodução nos 3 apps; comportamento de Home/Voltar em cada app. Tudo em `spikes.md`.
+Evento de wake; flicker do redirecionamento; leitura de reprodução nos 4 apps do menu; comportamento de Home/Voltar em cada app. Tudo em `spikes.md`.

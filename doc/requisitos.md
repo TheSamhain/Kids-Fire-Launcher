@@ -3,7 +3,7 @@
 Legenda de estado: **[DECIDIDO]** definido pelo dono · **[PROPOSTO]** sugerido, aguarda confirmação · **[SPIKE]** depende de validação em `spikes.md`.
 
 ## Escopo por versão
-- **v1**: wake/boot → Moonfin; menu de 3 apps; PIN; janela de horário; limite diário geral; limites por app; prorrogação (automática e manual).
+- **v1**: wake/boot → Wholphin; menu de 4 apps; PIN; janela de horário; limite diário geral; limites por app; prorrogação (automática e manual).
 - **v2**: melhorias visuais (mais infantil e amigável, animações, layout mais simples), principalmente na tela de bloqueio; som.
 - **Futuro**: música (ex.: Spotify) fora das restrições; outras ideias em `pendencias.md`.
 
@@ -11,11 +11,11 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 ## Requisitos funcionais
 
-**RF-01 Abertura [DECIDIDO]** Quando o stick é ligado ou acordado (a criança aperta o botão de ligar do controle depois da logo da Amazon, inclusive após repouso), o app abre o Moonfin. [SPIKE 1: como detectar o "acordar"]
+**RF-01 Abertura [DECIDIDO]** Quando o stick é ligado ou acordado (a criança aperta o botão de ligar do controle depois da logo da Amazon, inclusive após repouso), o app abre o Wholphin (app principal, ADR-024). [SPIKE 1: como detectar o "acordar"]
 
-**RF-02 Home/Voltar [DECIDIDO]** Home em qualquer app, ou Voltar na tela inicial do Moonfin, leva ao menu do app (nunca à tela da Amazon). [SPIKE 1]
+**RF-02 Home/Voltar [DECIDIDO]** Home em qualquer app, ou Voltar na tela inicial do Wholphin, leva ao menu do app (nunca à tela da Amazon). [SPIKE 1]
 
-**RF-03 Menu [DECIDIDO]** Cards grandes com ícone para Moonfin, Disney+ e YouTube. Navegação por D-pad com foco bem visível. Sem texto obrigatório. O conjunto de apps é configurável (RF-06).
+**RF-03 Menu [DECIDIDO]** Cards grandes com ícone para Wholphin, Moonfin, Disney+ e YouTube (o Moonfin é app secundário, com as mesmas regras dos outros). Navegação por D-pad com foco bem visível. Sem texto obrigatório. O conjunto de apps é configurável (RF-06).
 
 **RF-04 Sem anúncios da Amazon [DECIDIDO]** A criança não vê o launcher da Amazon em uso normal. Um piscar breve durante o redirecionamento é tolerado (ADR-002), mas deve ser medido no Spike 1.
 
@@ -33,7 +33,7 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 **RF-09 Precedência [DECIDIDO]** A regra mais restritiva sempre vence: o app só é liberado se estiver dentro da janela geral **e** da janela do app, e o tempo restante efetivo é `min(restante geral, restante do app)`.
 
-**RF-10 Contagem [DECIDIDO, SPIKE]** Padrão: tempo em **primeiro plano** fora do menu. Se o Spike 2 mostrar que a reprodução ativa é confiável nos 3 apps, contar só reprodução (ou oferecer a opção). Caso contrário, mantém primeiro plano.
+**RF-10 Contagem [DECIDIDO, SPIKE]** Padrão: tempo em **primeiro plano** fora do menu. Se o Spike 2 mostrar que a reprodução ativa é confiável nos 4 apps do menu (ADR-024), contar só reprodução (ou oferecer a opção). Caso contrário, mantém primeiro plano.
 
 **RF-11 Aviso prévio [PROPOSTO]** Aviso visual (sem texto) antes de acabar o tempo; antecedência configurável (padrão 5 min).
 
@@ -60,9 +60,9 @@ Configuração de exemplo: **geral** janela 10:00–19:00 e limite 2 h; **YouTub
 
 | # | Situação | Resultado esperado |
 |---|----------|--------------------|
-| 1 | 09:59, abre Moonfin | Bloqueia (fora da janela geral) |
-| 2 | 10:00, abre Moonfin | Permite; restante 2 h |
-| 3 | 12:00, abre YouTube | Bloqueia YouTube; Moonfin segue permitido |
+| 1 | 09:59, abre Wholphin | Bloqueia (fora da janela geral) |
+| 2 | 10:00, abre Wholphin | Permite; restante 2 h |
+| 3 | 12:00, abre YouTube | Bloqueia YouTube; Wholphin segue permitido |
 | 4 | YouTube usou 30 min | Bloqueia YouTube; geral consumiu 30 min |
 | 5 | Geral restam 10 min, YouTube restam 30 min | YouTube tem 10 min (mais restritiva vence) |
 | 6 | Tempo parado no menu | Não consome nada |

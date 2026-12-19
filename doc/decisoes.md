@@ -123,6 +123,11 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 **Decisão:** `junit:junit:4.13.2` (versão fixada no catalog) como `testImplementation`. É o padrão dos templates Android e funciona com o runner já usado nos testes de tela.
 **Consequências:** não entra no APK nem muda permissões. O futuro `:core-policy` deve usar a mesma biblioteca, salvo nova ADR.
 
+## ADR-024 — Wholphin como app principal; Moonfin vira secundário · *aceita*
+**Contexto:** o RF-01 abria o Moonfin ao ligar/acordar. Em 2026-12-19 o dono decidiu trocar o app principal pelo Wholphin (pacote `com.github.damontecres.wholphin`, visto no `pm list packages` do stick).
+**Decisão:** ao ligar/acordar abre o **Wholphin**; Voltar na tela inicial dele leva ao menu. O **Moonfin** continua instalado e no menu, como app secundário, com as mesmas regras de horário e tempo de Disney+ e YouTube. Menu da v1 com 4 apps.
+**Consequências:** RF-01, RF-02, RF-03, cenários de aceite e roteiro manual passam a citar o Wholphin. O comportamento de Voltar na raiz e os dados de reprodução (Spike 2) precisam ser verificados também no Wholphin: **NÃO VERIFICADO**. Onde a ADR-008 fala em "3 apps", leia-se os 4 apps do menu.
+
 ## Modelo para novas ADRs
 ```
 ## ADR-0XX — Título · *proposta|aceita|substituída por ADR-0YY*

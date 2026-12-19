@@ -46,9 +46,9 @@ Todos os cenários da tabela de `requisitos.md` mais:
 ## Roteiro manual no aparelho (resumo)
 | Caso | Esperado |
 |------|----------|
-| Acordar o stick depois da logo da Amazon | Abre Moonfin (ou bloqueio) |
-| Home dentro do Moonfin/Disney+/YouTube | Menu do app |
-| Voltar na raiz do Moonfin | Menu do app |
+| Acordar o stick depois da logo da Amazon | Abre Wholphin (ou bloqueio) |
+| Home dentro do Wholphin/Moonfin/Disney+/YouTube | Menu do app |
+| Voltar na raiz do Wholphin | Menu do app |
 | Abrir Settings ou Appstore pelo caminho possível | Redirecionado |
 | Tempo acaba durante reprodução | Aviso → bloqueio ou espera do fim (RF-13) |
 | Reiniciar o stick no meio do dia | Uso do dia preservado |
@@ -83,8 +83,8 @@ fun blocksWhenOutsideGeneralWindow() {
     val clock = FakeClock(now = at("09:59"))
     val config = configWith(general = window(start = "10:00", end = "19:00"))
 
-    // Quando: o motor avalia o Moonfin em primeiro plano
-    val decision = evaluate(config, emptyUsage(), foreground("moonfin"), clock)
+    // Quando: o motor avalia o Wholphin em primeiro plano
+    val decision = evaluate(config, emptyUsage(), foreground("wholphin"), clock)
 
     // Então: bloqueia porque está fora da janela geral
     assertEquals(Decision.Block(BlockReason.OutsideWindow), decision)

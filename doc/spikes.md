@@ -29,7 +29,7 @@ adb logcat -s KidLauncher
 Para desativar ao fim do spike: `adb shell settings delete secure enabled_accessibility_services` (ou restaurar o valor anotado).
 
 **Testes:**
-1. Home dentro de cada app (Moonfin, Disney+, YouTube).
+1. Home dentro de cada app (Wholphin, Moonfin, Disney+, YouTube).
 2. Voltar na raiz de cada app.
 3. Stick em repouso → botão de ligar depois da logo da Amazon: quais eventos aparecem?
 4. Abrir Settings e Appstore (se alcançáveis).
@@ -40,7 +40,7 @@ Para desativar ao fim do spike: `adb shell settings delete secure enabled_access
 **Aprova se:** (a)–(d) funcionam, sem loop, redirecionamento em tempo aceitável. **Se falhar:** registrar o que falhou e reavaliar (ADR-002 substituída; alternativas a estudar com aprovação do dono).
 
 ## Spike 2 — Reprodução (RF-10, RF-13)
-**Hipótese:** é possível ler estado, posição e duração da reprodução via `MediaSessionManager` + `NotificationListenerService` nos três apps.
+**Hipótese:** é possível ler estado, posição e duração da reprodução via `MediaSessionManager` + `NotificationListenerService` nos 4 apps do menu (Wholphin, Moonfin, Disney+, YouTube).
 
 **App mínimo:** listener que registra, a cada mudança, app, estado (`PlaybackState`), posição e duração (`MediaMetadata`) por sessão ativa.
 
@@ -48,7 +48,7 @@ Para desativar ao fim do spike: `adb shell settings delete secure enabled_access
 
 **Testes (por app):** reproduzir, pausar, retomar, avançar, sair para o menu, sair do app; verificar se duração e posição são estáveis, se a sessão some ao sair, e se há conteúdo ao vivo (sem duração).
 
-**Aprova (por app) se:** posição e duração confiáveis e o fim do conteúdo é detectável. **Decisão:** se os 3 apps aprovarem → contar só reprodução e prorrogação automática como em RF-13; se só alguns → prorrogação automática só nesses apps; se nenhum → tolerância fixa e contagem por primeiro plano (ADR-008/009).
+**Aprova (por app) se:** posição e duração confiáveis e o fim do conteúdo é detectável. **Decisão:** se os 4 apps aprovarem → contar só reprodução e prorrogação automática como em RF-13; se só alguns → prorrogação automática só nesses apps; se nenhum → tolerância fixa e contagem por primeiro plano (ADR-008/009).
 
 ## Registro de resultados (copiar para cada spike)
 ```

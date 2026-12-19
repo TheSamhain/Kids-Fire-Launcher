@@ -4,8 +4,8 @@
 
 ## O que é este projeto
 App Android TV (Kotlin) para um **Fire TV Stick 3ª geração (Fire OS 7.7.1.8, base Android 9 / API 28)** instalado na TV do quarto de uma criança que ainda não sabe ler. Ele:
-- abre o Moonfin ao ligar/acordar o stick;
-- mostra um menu simples com os apps liberados (hoje: Moonfin, Disney+, YouTube), sem anúncios da Amazon;
+- abre o Wholphin (app principal) ao ligar/acordar o stick;
+- mostra um menu simples com os apps liberados (hoje: Wholphin, Moonfin, Disney+, YouTube), sem anúncios da Amazon;
 - aplica restrições de horário e de tempo de uso (geral e por app), com prorrogação;
 - tem tela de configurações protegida por PIN para o adulto.
 

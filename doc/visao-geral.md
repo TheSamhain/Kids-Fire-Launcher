@@ -5,8 +5,8 @@ A TV do quarto da criança usa um Fire TV Stick com a tela inicial da Amazon: mu
 
 ## Objetivo
 Um app Android TV que faz o stick se comportar como uma "TV de criança":
-1. Ao ligar/acordar, abre direto o **Moonfin** (conteúdo curado pelo adulto na conta dela).
-2. Home ou Voltar na tela inicial do Moonfin leva a um **menu simples** com poucos apps grandes.
+1. Ao ligar/acordar, abre direto o **Wholphin**, o app principal (conteúdo curado pelo adulto na conta dela). O Moonfin continua disponível no menu, como app secundário (ADR-024).
+2. Home ou Voltar na tela inicial do Wholphin leva a um **menu simples** com poucos apps grandes.
 3. **Restringe** horário e tempo de uso, de forma geral e por app.
 4. Configuração só pelo adulto, com **PIN**.
 
@@ -17,7 +17,7 @@ Um app Android TV que faz o stick se comportar como uma "TV de criança":
 
 ## Ambiente
 - Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (base Android 9, API 28).
-- Apps: Moonfin, Disney+, YouTube.
+- Apps: Wholphin (principal), Moonfin, Disney+, YouTube.
 - Repositório público no GitHub.
 
 ## Princípios

@@ -3,7 +3,7 @@
 ## Marcos
 - [ ] **M0 — Spikes**: ambiente, Spike 1 (fiscal), Spike 2 (reprodução); ADRs atualizadas. Ambiente (Spike 0) aprovado em 2026-12-19.
 - [ ] **M1 — Motor**: `:core-policy` com regras de janela, limite, por app, precedência e testes dos cenários de `requisitos.md`.
-- [ ] **M2 — Fiscal + menu + PIN**: wake/boot → Moonfin, Home/Voltar → menu, bloqueio básico, PIN e tela de configurações.
+- [ ] **M2 — Fiscal + menu + PIN**: wake/boot → Wholphin, Home/Voltar → menu, bloqueio básico, PIN e tela de configurações.
 - [ ] **M3 — Limites por app** na configuração e no enforcement.
 - [ ] **M4 — Prorrogação** (automática conforme Spike 2; manual por PIN) e aviso prévio.
 - [ ] **Release v1**: só quando M0–M4 estiverem prontos; entre marcos, o stick deve continuar utilizável.
