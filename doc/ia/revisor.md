@@ -15,7 +15,7 @@ Este é o **único checklist de revisão** do projeto (ADR-016). Ele junta o rev
 Pedido original, tipo, escopo, mensagem proposta, decisões, resultado dos testes, testes alterados (com permissão), aprovações de contorno de teste (uma por contorno), em `fix` a prova de falha antes e passagem depois, impacto em `doc/seguranca.md` e o status dos testes de tela. Ticket do Jira é opcional (ADR-018): informe "nenhum" quando não houver. Faltando algo: reprovar com "informação insuficiente".
 
 ## Verificações gerais
-1. Branch atual não é a principal (`main`). Com ticket na delegação, a branch deve seguir `tipo/KAN-<número>/descricao` com a chave em maiúsculas; se não seguir, reprovar, salvo se a delegação explicar que a branch é anterior ao ticket ou à regra (ADR-020, formato da ADR-021).
+1. Branch atual não é a principal (`main`). Commits de tarefas diferentes na mesma branch são permitidos (ADR-022). Com ticket na delegação, a branch deve seguir `tipo/KAN-<número>/descricao` com a chave em maiúsculas; se não seguir, reprovar, salvo se a delegação explicar que a branch é anterior ao ticket ou à regra (ADR-020, formato da ADR-021).
 2. Stage não vazio. Nenhum arquivo da tarefa modificado fora do stage.
 3. Nenhum segredo nas linhas adicionadas: keystore, senha, token, IP, e-mail, nome de pessoa ou dado da família (regra 5 do `AGENTS.md`). Exceções registradas: o ID de pacote e o apelido em `doc/desenvolvedores.md` (ADR-017 e ADR-016).
 4. Só arquivos da tarefa no stage. Reprovar se houver `doc/*.local.md`, `local.properties`, `*.jks` ou `*.keystore`.

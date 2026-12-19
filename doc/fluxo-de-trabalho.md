@@ -22,6 +22,7 @@
 - Estudar `guia-kotlin-para-dev-js.md` e ler o motor com calma.
 
 ## Convenções
+- Branch nova só quando a IA estiver na `main`; com uma branch de tarefa ativa, continua nela (ADR-022).
 - Branches: `feat/…`, `fix/…`, `docs/…`, `chore/…`, `spike/…`. Com ticket do Jira: `tipo/KAN-<número>/descricao-curta`, chave em maiúsculas (ex.: `docs/KAN-1/formato-branch`). Sem ticket: `tipo/descricao-curta` (ADR-021).
 - Commits: `tipo(Escopo): descrição no particípio`, em português. Ticket do Jira opcional: quando houver, linha `Jira: <TICKET>` logo abaixo do título (ADR-018). Ex.: `test(core-policy): adicionados cenários de janela geral`.
 - PR: título claro, link do issue, checklist (testes, docs, ADR, permissões, PIN em log?).

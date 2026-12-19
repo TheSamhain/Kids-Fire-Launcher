@@ -61,7 +61,7 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Documentação, commits, issues e PRs seguem em português.
 **Consequências:** segue a convenção do ecossistema Kotlin/Android; os comentários em português servem de ponte para o dono ler o código; textos de UI ficam separados da lógica, o que facilita revisão e eventual tradução.
 
-## ADR-016 — Configuração de agentes de IA (modelo geral adaptado) · *aceita (regra de ticket substituída pela ADR-018)*
+## ADR-016 — Configuração de agentes de IA (modelo geral adaptado) · *aceita (regra de ticket substituída pela ADR-018; branch por tarefa substituída pela ADR-022)*
 **Contexto:** o dono adotou o modelo de configuração de IA (geral + mobile Expo) usado em outros projetos. Ele foi escrito para projetos com Jira, `docs/`, Node, Jest e Maestro, e este é um app Kotlin/Android TV pessoal, sem remoto ainda. Entrevista feita em 2026-12-18.
 **Decisão:**
 - `AGENTS.md` continua a fonte única. Ponteiros: `CLAUDE.md` (Claude Code, a única ferramenta usada) e `.cursor/rules/agents.mdc`, mantido para uso futuro.
@@ -109,6 +109,14 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 **Contexto:** a ADR-020 definiu `tipo/KAN-<número>-descricao`. Em 2026-12-19 o dono preferiu separar o ticket da descrição por barra.
 **Decisão:** com ticket, a branch se chama `tipo/KAN-<número>/descricao-curta`, com a chave em maiúsculas (ex.: `feat/KAN-12/janela-geral`). Sem ticket, continua `tipo/descricao-curta`. O restante da ADR-020 vale: renomear branch local antes do primeiro push, não renomear branch publicada sem perguntar, e a mesma chave na linha `Jira:` do commit.
 **Consequências:** o revisor passa a exigir esse formato em tarefas com ticket. Branches já integradas no formato antigo (`docs/KAN-1-desenvolvimento`, `chore/KAN-1-configuracao-ia`) foram apagadas depois do merge e não precisam de ajuste. Atenção do git: não pode existir ao mesmo tempo uma branch `feat/KAN-12` e outra `feat/KAN-12/algo`; por isso o formato sempre leva a descrição. Reconhecimento da chave pela integração Jira–GitHub nesse formato: **NÃO VERIFICADO** (mesma pendência da ADR-020).
+
+## ADR-022 — Não criar branch nova com uma branch de tarefa ativa · *aceita*
+**Contexto:** o modelo geral pede uma branch por tarefa. O dono prefere agrupar tarefas pequenas na branch que já está aberta e integrar de uma vez. Decidido em 2026-12-19 (KAN-1).
+**Decisão:** sobrepõe a parte "uma branch por tarefa" da ADR-016 (Fluxo de commit) e a regra equivalente do modelo geral (seção 5.1, passo 1).
+- A IA só cria branch nova quando estiver na `main`, sempre a partir da `main` atualizada e no formato da ADR-021.
+- Se já estiver numa branch de tarefa, continua nela, mesmo que a tarefa nova seja diferente ou tenha outro tipo (ex.: `feat` numa branch `docs/…`). O revisor não reprova por isso.
+- Cada tarefa continua tendo o próprio commit, com a própria mensagem e ticket.
+**Consequências:** uma branch pode juntar commits de tipos diferentes; o nome da branch deixa de descrever todo o conteúdo. Para tarefas com tickets diferentes, o dono decide quando voltar à `main`.
 
 ## Modelo para novas ADRs
 ```
