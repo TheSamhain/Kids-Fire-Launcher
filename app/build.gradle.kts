@@ -15,6 +15,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        // Runner dos testes de tela (androidTest); sem ele o connectedDebugAndroidTest não acha os testes.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
     }
 

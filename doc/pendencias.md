@@ -22,6 +22,8 @@
 ## Configuração de IA (ADR-016)
 - [ ] Incluir o teste do hook (`.claude/hooks/__tests__/bloquear-commit.test.sh`) numa verificação automática (CI ou Gradle task leve), sem disparar emulador. Dono: leonardo
 - [ ] Confirmar na documentação da Atlassian se a integração Jira–GitHub exige a chave do ticket em maiúsculas no nome da branch (ADR-020, hoje NÃO VERIFICADO). Dono: leonardo
+- [ ] O manifest tem `android:allowBackup="true"` (padrão do template). Antes de o PIN existir, decidir entre desligar o backup ou excluir os dados do PIN (`doc/seguranca.md`, regra 4). Dono: leonardo
+- [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`) e conferir a tela no stick (Spike de ambiente). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Conferir no stick os passos de menu para ativar a depuração ADB no Fire OS 7.7.1.8 e atualizar `doc/desenvolvimento.md` (hoje NÃO VERIFICADO). Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo

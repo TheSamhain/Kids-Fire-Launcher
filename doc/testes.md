@@ -16,7 +16,7 @@ Regra: **teste primeiro**. Mudou regra de negócio → atualizar `requisitos.md`
 - Teste de tela muda só junto com a alteração da tela que o gerou; nunca é contornado (`doc/restricoes.md` §7).
 
 ### Telas sem teste de tela
-- (nenhuma ainda)
+- Tela inicial provisória (`HomeScreen`): testes escritos em `app/src/androidTest/.../HomeScreenTest.kt` e compilando, mas ainda não rodados no emulador (não solicitado). Registrada em 2026-12-19.
 
 ## Processo (hook e scripts de IA)
 - `bash .claude/hooks/__tests__/bloquear-commit.test.sh`: testes do hook que bloqueia commit direto. Ainda fora do `./gradlew test` (pendência).
