@@ -81,7 +81,7 @@ Próximos passos: Spike 1 (fiscal por acessibilidade), com plano aprovado antes.
 ```
 Spike: 1 — Data: 2026-12-19
 Aparelho/Fire OS: Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (PS7718/5828)
-Resultado: parcial (testes 1, 2, 3, 4, 5 e 7 feitos; 6, reiniciar o stick, pendente)
+Resultado: testes 1 a 7 feitos; aprovação da ADR-002 aguarda decisão do dono
 Fontes: log do dono (~/spike1.log, 13:50–14:23) e log da IA via adb (14:28–14:31),
   ambos com a tag KidLauncher; comandos adb da IA a pedido do dono. Teclas da IA foram
   simuladas com `input keyevent` (não é o controle remoto real).
@@ -107,6 +107,14 @@ Evidências:
     (Wholphin), sem passar pela Home da Amazon. Logo, o RF-01 precisa reagir ao
     SCREEN_ON (abrir o Wholphin), não ao launcher. O dono esperou vários minutos e o stick
     não entrou em repouso sozinho.
+  - Teste 6 (reiniciar, `adb shell reboot` às 14:34 com o serviço ativo): boot completo
+    em ~50 s; o serviço continuou na lista (enabled_accessibility_services e
+    accessibility_enabled 1), o sistema iniciou o processo para o serviço logo no boot
+    (am_proc_start … ForegroundWatcherService) e, quando a Home da Amazon apareceu, o
+    serviço abriu a MainActivity (START … from uid do app; cold launch 2481 ms medido pelo
+    próprio Fire OS, prev=HomeActivity_vNext). RescueParty: só o "Noticed 1 events" normal
+    de boot, sem escalada. As linhas com tag KidLauncher desse boot não apareceram no
+    logcat (causa NÃO VERIFICADA); a evidência veio dos eventos do ActivityManager.
   - Teste 7 (matar o app com force-stop): a Home da Amazon aparece (falha aberta, ADR-007)
     e o Fire OS **remove o serviço da lista** (enabled_accessibility_services vazio,
     accessibility_enabled 0): ele não volta sozinho, só com nova ativação.
@@ -125,8 +133,8 @@ Surpresas:
   - Latência de até ~4,8 s em 3 de 8 casos medidos, maior que os ~2 s percebidos pelo dono.
 Decisões e ADRs afetadas: ADR-002 segue viável: (a), (b), (c) e (d) funcionam, com
   ressalvas (latência variável, serviço removido no force-stop, Moonfin no Voltar).
-  Continua "proposta" até o teste 6 e a decisão do dono. RF-01 deve usar SCREEN_ON.
-Próximos passos: teste 6 (reiniciar o stick: o serviço volta sozinho?) só depois de
-  entender os reboots; Voltar no Moonfin pelo controle real; acordar pelo botão de
+  Teste 6 aprovado (serviço sobrevive ao reboot). Continua "proposta" até a decisão
+  do dono. RF-01 deve usar SCREEN_ON.
+Próximos passos: entender os 2 reboots da 1ª tentativa; Voltar no Moonfin pelo controle real; acordar pelo botão de
   ligar real; investigar a latência de ~4,8 s.
 ```
