@@ -26,7 +26,7 @@
 - [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`, `connectedDebugAndroidTest`). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
-- [x] Executar o Spike 1 no stick (instalar o APK de debug, ativar o serviço, rodar os 7 testes de `spikes.md` e registrar o resultado). Dono: leonardo — testes 1 a 7 feitos e ADR-002 aceita (2026-12-19)
+- [ ] Executar o Spike 2 no stick (ativar o ouvinte, dar play/pausa/avanço/sair em Wholphin, Moonfin, Disney+ e YouTube, registrar o resultado e decidir ADR-008/009). Dono: leonardo
 - [ ] Conferir com o controle real o Voltar na raiz do Moonfin e o botão de ligar/acordar (Spike 1 usou `input keyevent`). Dono: leonardo
 - [ ] Spike 1: o force-stop do app remove o serviço de acessibilidade da lista e ele não volta sozinho. Decidir como o adulto percebe e reativa (ex.: aviso na tela de configurações) antes do M2. Dono: leonardo
 - [ ] Spike 1: redirecionamento levou ~4,8 s em 3 de 8 casos medidos (Home da Amazon visível). Investigar antes do M2 (RF-04). Dono: leonardo

@@ -44,7 +44,18 @@ Para desativar ao fim do spike: `adb shell settings delete secure enabled_access
 
 **App mínimo:** listener que registra, a cada mudança, app, estado (`PlaybackState`), posição e duração (`MediaMetadata`) por sessão ativa.
 
-**Ativação do listener por ADB:** confirmar o comando exato no aparelho.
+**Implementado (KAN-2):** `PlaybackWatcherService` (`NotificationListenerService`) em `app/src/debug/` e as contas puras em `PlaybackMath` (`app/src/main/.../spike/`, testadas na JVM). O serviço não lê notificações; usa o acesso de ouvinte só para `MediaSessionManager.getActiveSessions`. Log com a tag `KidLauncher`, só números e estado:
+- `media session added|removed|destroyed pkg=…`;
+- `media <motivo> pkg=… state=… pos=… upd=… speed=… dur=… est=… remaining=… t=…`, onde motivo é `initial`, `state`, `metadata` ou `snapshot` (a cada 5 s enquanto toca);
+- `state` segue os códigos do `PlaybackState`: 2 = pausado, 3 = tocando; `est` é a posição estimada e `dur=0` significa sem duração.
+
+**Ativação do listener por ADB (NÃO VERIFICADO no Fire OS 7.7.1.8):**
+```bash
+adb shell settings get secure enabled_notification_listeners   # anote antes
+adb shell cmd notification allow_listener com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.spike.PlaybackWatcherService
+adb logcat -s KidLauncher
+```
+Para desfazer: `adb shell cmd notification disallow_listener com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.spike.PlaybackWatcherService`.
 
 **Testes (por app):** reproduzir, pausar, retomar, avançar, sair para o menu, sair do app; verificar se duração e posição são estáveis, se a sessão some ao sair, e se há conteúdo ao vivo (sem duração).
 

@@ -19,7 +19,7 @@ Regra: **teste primeiro**. Mudou regra de negócio → atualizar `requisitos.md`
 - Tela inicial provisória (`HomeScreen`): testes escritos em `app/src/androidTest/.../HomeScreenTest.kt` e compilando, mas ainda não rodados no emulador (não solicitado). Registrada em 2026-12-19.
 
 ## Testes de JVM do `:app`
-- JUnit 4.13.2 (`testImplementation`, ADR-023) em `app/src/test/`. Rodam com `./gradlew test`, sem emulador. Primeiro uso: `RedirectDeciderTest` (Spike 1).
+- JUnit 4.13.2 (`testImplementation`, ADR-023) em `app/src/test/`. Rodam com `./gradlew test`, sem emulador. Usos: `RedirectDeciderTest` (Spike 1) e `PlaybackMathTest` (Spike 2).
 
 ## Processo (hook e scripts de IA)
 - `bash .claude/hooks/__tests__/bloquear-commit.test.sh`: testes do hook que bloqueia commit direto. Ainda fora do `./gradlew test` (pendência).
