@@ -66,7 +66,7 @@ fun evaluate(config: Config, usage: Usage, ctx: Context, clock: Clock): Decision
 
 ## Contagem de tempo
 - Durações medidas com relógio **monotônico** (`elapsedRealtime`); janelas de horário usam o relógio de parede.
-- Só conta quando: tela ativa, app controlado em primeiro plano e fora do menu (RF-08/RF-10).
+- Só conta quando: tela ativa, app controlado em primeiro plano e com vídeo tocando (`STATE_PLAYING`), lido pelo `NotificationListenerService` (RF-08/RF-10, ADR-025).
 - Persistir o uso a cada poucos segundos e a cada transição, para sobreviver a reboot ou morte do serviço.
 - Virada do dia: comparar `Usage.date` com a data atual (fuso do dispositivo) a cada avaliação.
 - Mudança de hora (`ACTION_TIME_CHANGED`), data anterior à data do build ou salto negativo → `InvalidClock` → bloqueia.

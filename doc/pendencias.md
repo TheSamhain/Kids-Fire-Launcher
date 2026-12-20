@@ -1,11 +1,11 @@
 # Pendências
 
 ## Marcos
-- [ ] **M0 — Spikes**: ambiente, Spike 1 (fiscal), Spike 2 (reprodução); ADRs atualizadas. Ambiente (Spike 0) aprovado e Spike 1 aceito (ADR-002) em 2026-12-19; Spike 2 feito em 2026-12-19 em Wholphin, YouTube e Disney+ (Moonfin pendente); falta decidir ADR-008/009.
+- [ ] **M0 — Spikes**: ambiente, Spike 1 (fiscal), Spike 2 (reprodução); ADRs atualizadas. Ambiente (Spike 0) aprovado e Spike 1 aceito (ADR-002) em 2026-12-19; Spike 2 feito em 2026-12-19 em Wholphin, YouTube e Disney+ (Moonfin pendente); ADR-025 aceita.
 - [ ] **M1 — Motor**: `:core-policy` com regras de janela, limite, por app, precedência e testes dos cenários de `requisitos.md`.
 - [ ] **M2 — Fiscal + menu + PIN**: wake/boot → Wholphin, Home/Voltar → menu, bloqueio básico, PIN e tela de configurações.
 - [ ] **M3 — Limites por app** na configuração e no enforcement.
-- [ ] **M4 — Prorrogação** (automática conforme Spike 2; manual por PIN) e aviso prévio.
+- [ ] **M4 — Prorrogação** manual por PIN e aviso prévio (automática adiada, ADR-025).
 - [ ] **Release v1**: só quando M0–M4 estiverem prontos; entre marcos, o stick deve continuar utilizável.
 - [ ] **v2**: visual infantil, animações, som, refino do bloqueio.
 
@@ -15,7 +15,8 @@
 - [ ] PIN de 6 dígitos (proposta) ou 4.
 - [ ] Antecedência padrão do aviso prévio (proposta: 5 min).
 - [ ] Prorrogação manual: valor padrão de N e expiração do crédito.
-- [ ] Contar reprodução ativa ou primeiro plano (depende do Spike 2).
+- [x] Contar reprodução ativa ou primeiro plano — só reprodução, ADR-025 (2026-12-19)
+- [ ] App sem sessão de mídia legível (Moonfin) ou leitor desligado: contar por primeiro plano? (proposta na ADR-025)
 - [ ] Retenção do log de uso e conteúdo do backup (sem PIN).
 - [ ] Fuso horário: usar o do dispositivo (proposta).
 
@@ -26,9 +27,8 @@
 - [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`, `connectedDebugAndroidTest`). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
-- [x] Executar o Spike 2 no stick em Wholphin, YouTube e Disney+. Dono: leonardo — leitura aprovada nos 3 apps, registrada em `spikes.md` (2026-12-19)
 - [ ] Spike 2: testar o Moonfin (pulado em 2026-12-19). Dono: leonardo
-- [ ] Decidir ADR-008 (contar reprodução ou primeiro plano) e ADR-009 (prorrogação automática) com os dados do Spike 2: autoplay do Disney+ emenda episódios na mesma sessão e o avanço pausa no YouTube/Disney+. Dono: leonardo
+- [x] Decidir ADR-008 e ADR-009 com os dados do Spike 2. Dono: leonardo — só reprodução conta e prorrogação automática adiada, ADR-025 (2026-12-19)
 - [ ] Spike 2: o logd do Fire OS descarta linhas do nosso app (marcas e snapshots faltando). Investigar antes de depender do log para diagnóstico. Dono: leonardo
 - [ ] Conferir com o controle real o Voltar na raiz do Moonfin e o botão de ligar/acordar (Spike 1 usou `input keyevent`). Dono: leonardo
 - [ ] Spike 1: o force-stop do app remove o serviço de acessibilidade da lista e ele não volta sozinho. Decidir como o adulto percebe e reativa (ex.: aviso na tela de configurações) antes do M2. Dono: leonardo

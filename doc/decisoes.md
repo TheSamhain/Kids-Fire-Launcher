@@ -31,10 +31,10 @@ Formato: **Contexto → Decisão → Consequências**. Estados: *aceita*, *propo
 **Decisão:** erro interno (crash, serviço morto) → **falha aberta** (aparece a Home da Amazon: incômoda, mas inofensiva). Relógio inválido ou configuração ambígua → **falha fechada** (bloqueia).
 **Consequências:** o pior caso de bug é a criança ver anúncios, não ficar trancada sem saída nem ganhar tempo ilimitado por relógio adulterado.
 
-## ADR-008 — Critério de contagem de tempo · *proposta (Spike 2)*
+## ADR-008 — Critério de contagem de tempo · *substituída por ADR-025*
 **Decisão provisória:** primeiro plano fora do menu. Migrar para "reprodução ativa" só se o Spike 2 mostrar leitura confiável nos 3 apps.
 
-## ADR-009 — Prorrogação · *aceita (detalhes dependem do Spike 2)*
+## ADR-009 — Prorrogação · *aceita; parte automática adiada pela ADR-025*
 **Decisão:** automática (espera o fim do conteúdo se faltar ≤ X min) e manual por PIN. Configurável: vale para a janela? quais apps? Fallback se o Spike 2 falhar: tolerância fixa.
 
 ## ADR-010 — Repositório público, segurança sem obscuridade · *aceita*
@@ -128,6 +128,19 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 **Contexto:** o RF-01 abria o Moonfin ao ligar/acordar. Em 2026-12-19 o dono decidiu trocar o app principal pelo Wholphin (pacote `com.github.damontecres.wholphin`, visto no `pm list packages` do stick).
 **Decisão:** ao ligar/acordar abre o **Wholphin**; Voltar na tela inicial dele leva ao menu. O **Moonfin** continua instalado e no menu, como app secundário, com as mesmas regras de horário e tempo de Disney+ e YouTube. Menu da v1 com 4 apps.
 **Consequências:** RF-01, RF-02, RF-03, cenários de aceite e roteiro manual passam a citar o Wholphin. O comportamento de Voltar na raiz e os dados de reprodução (Spike 2) precisam ser verificados também no Wholphin: **NÃO VERIFICADO**. Onde a ADR-008 fala em "3 apps", leia-se os 4 apps do menu.
+
+## ADR-025 — Contar só reprodução; prorrogação automática adiada · *aceita*
+**Contexto:** o Spike 2 (2026-12-19, `spikes.md`) leu estado, posição e duração de forma confiável no Wholphin, no YouTube e no Disney+; o Moonfin não foi testado. Achados: a tecla de avanço deixa YouTube e Disney+ em "pausado" (state 2); o Disney+ emenda o próximo episódio na mesma sessão, cerca de 1 min antes da duração (créditos), sem sinal de "fim".
+**Decisão (dono, 2026-12-19):**
+- Contagem (substitui a ADR-008): o tempo só conta enquanto um vídeo está **tocando** num app controlado (sessão de mídia em `PlaybackState.STATE_PLAYING`). Menu, navegação dentro do app e pausa não contam.
+- Prorrogação automática (RF-13, parte da ADR-009): **adiada**. Por enquanto o app não espera o fim do episódio; ao acabar o tempo, bloqueia. A prorrogação manual por PIN (RF-14) continua.
+**Consequências:**
+- A criança pode navegar nos apps sem gastar tempo; o limite vale só para vídeo.
+- Segundos de avanço (modo de arrastar a barra) não contam.
+- O motor precisa receber "está tocando" do fiscal; o leitor de reprodução (`NotificationListenerService`) passa a fazer parte do enforcement.
+- [PROPOSTO, falta decisão do dono] App sem sessão legível (Moonfin até ser testado) ou leitor desligado: contar por primeiro plano, que é mais restritivo.
+- [PROPOSTO] Buffering (6) e conectando (8) não contam.
+- Cenários 11–14 de `requisitos.md` ficam adiados junto com o RF-13.
 
 ## Modelo para novas ADRs
 ```

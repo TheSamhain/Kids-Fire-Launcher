@@ -31,7 +31,8 @@ Todos os cenários da tabela de `requisitos.md` mais:
 - Limite geral e do app: precedência pela mais restritiva.
 - Tempo no menu não consome nada.
 - Virada de dia à 00:00 zera o uso; uso persistido do dia anterior ignorado.
-- Prorrogação automática: limites X (≤ X permite, > X bloqueia), sair do conteúdo, app sem permissão de prorrogação, vale/não vale para janela.
+- Tempo só conta com vídeo tocando: pausa, navegação no app e menu não consomem (RF-10).
+- Prorrogação automática (adiada, ADR-025): limites X (≤ X permite, > X bloqueia), sair do conteúdo, app sem permissão de prorrogação, vale/não vale para janela.
 - Prorrogação manual: crédito, expiração, uso fora da janela.
 - Relógio inválido, salto negativo, mudança de fuso/hora.
 - Reinício no meio de uma sessão (persistência).
@@ -50,7 +51,7 @@ Todos os cenários da tabela de `requisitos.md` mais:
 | Home dentro do Wholphin/Moonfin/Disney+/YouTube | Menu do app |
 | Voltar na raiz do Wholphin | Menu do app |
 | Abrir Settings ou Appstore pelo caminho possível | Redirecionado |
-| Tempo acaba durante reprodução | Aviso → bloqueio ou espera do fim (RF-13) |
+| Tempo acaba durante reprodução | Aviso → bloqueio (RF-13 adiado, ADR-025) |
 | Reiniciar o stick no meio do dia | Uso do dia preservado |
 | Mudar a hora do aparelho | Bloqueia |
 | Matar o app | Falha aberta (Home Amazon) |
