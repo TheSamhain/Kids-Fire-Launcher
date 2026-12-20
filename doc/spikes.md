@@ -150,3 +150,53 @@ Decisões e ADRs afetadas: ADR-002 segue viável: (a), (b), (c) e (d) funcionam,
 Próximos passos: entender os 2 reboots da 1ª tentativa; Voltar no Moonfin pelo controle real; acordar pelo botão de
   ligar real; investigar a latência de ~4,8 s.
 ```
+
+```
+Spike: 2 — Data: 2026-12-19
+Aparelho/Fire OS: Fire TV Stick 3ª geração, Fire OS 7.7.1.8 (PS7718/5828)
+Resultado: parcial — Wholphin, YouTube e Disney+ aprovados; Moonfin não testado
+  (pulado pelo dono). Decisão da ADR-008/009 fica com o dono.
+Fontes: log da IA via adb (tag KidLauncher, 14:49–14:57 e 21:54–22:08), com marcas
+  `MARK …` antes de cada tecla; teclas simuladas com `input keyevent` (não é o controle
+  real); o dono deu o play em cada app. Arquivo de log no scratchpad da sessão, não
+  versionado.
+Ativação: `cmd notification allow_listener` funcionou no Fire OS 7.7.1.8
+  (enabled_notification_listeners era null antes). Sem reboot durante o spike.
+Evidências:
+  - Wholphin (com.github.damontecres.wholphin): sessão aparece ao abrir o player; dur
+    5843349 ms estável; state 3 (tocando), 2 (pausado), 6 (buffering, ao avançar).
+    Pausa, play e avanço (MEDIA_FAST_FORWARD e D-pad direita, +30 s) detectados em ≤ 1,3 s.
+    Diferença entre `est` e a posição informada < 20 ms. Ao sair do player (Voltar,
+    14:50:50) a sessão foi destruída e removida (`session destroyed/removed`); a linha
+    `MARK W back` não chegou ao log (descartada pelo logd).
+  - YouTube (com.amazon.firetv.youtube): sessão aparece ao dar play; dur 885960 ms
+    estável; pausa → 2, play → 3. MEDIA_FAST_FORWARD pulou ~7 s (24 → 31 s) e deixou o
+    vídeo pausado; Voltar retomou o play e o app continuou na frente. Home: state 2 em
+    pos 38214, depois state 3 com pos 0 e dur 0 (remaining null) e, ~4 s após a Home,
+    `session removed`. Redirect ao menu ~4,6 s depois do launcher.
+  - Disney+ (com.disney.disneyplus): sessão aparece ao abrir o player; state 8
+    (conectando) com pos -1 por ~1,5 s, depois 2 e 3; dur 751000 ms estável; `est`
+    difere ≤ 3 ms da posição. Pausa e play detectados em ≤ 1,5 s. MEDIA_FAST_FORWARD
+    abre o modo de arrastar a barra: state 2 com pos parada (38 s) por ~21 s, e o salto
+    (→ 127 s) só aparece quando o play confirma. Fim do episódio: às 22:05:12, ~60 s antes
+    da duração (créditos), o autoplay abriu o próximo episódio na mesma sessão (state 8,
+    pos -1, nova dur 747000, pos 0); não houve state de "parado" nem sessão removida.
+    Voltar no player: state 1 (parado), volta à tela do app e `session removed` ~3 s
+    depois. Home: redirect ao menu (~4,9 s do launcher até a nossa janela).
+  - Não há conteúdo ao vivo nos testes (todos tinham duração).
+Surpresas:
+  - No Android 9, getPlaybackState já devolve a posição extrapolada; `est`
+    (PlaybackMath) fica a poucos ms da posição informada.
+  - O logd do Fire OS descarta linhas do nosso app às vezes (marcas e snapshots
+    faltando); causa provável SPAM_DETECTOR, NÃO VERIFICADO. Não confiar no log como
+    única fonte de contagem.
+  - Disney+ emenda o próximo episódio sozinho: o "fim do conteúdo" aparece como troca de
+    duração/metadados e state 8 com pos -1, não como fim da sessão. O fim real (créditos)
+    vem antes de dur.
+  - Tecla de avanço pausa no YouTube e no Disney+ (state 2), o que pareceria pausa
+    para quem conta só reprodução.
+Decisões e ADRs afetadas: ADR-008 e ADR-009 aguardam decisão do dono com estes dados.
+  Leitura confiável em 3 dos 4 apps; Moonfin sem dado.
+Próximos passos: testar o Moonfin; dono decidir ADR-008 (reprodução x primeiro plano) e
+  ADR-009 (prorrogação automática: como tratar o autoplay e os créditos).
+```

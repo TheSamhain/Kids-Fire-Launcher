@@ -1,7 +1,7 @@
 # Pendências
 
 ## Marcos
-- [ ] **M0 — Spikes**: ambiente, Spike 1 (fiscal), Spike 2 (reprodução); ADRs atualizadas. Ambiente (Spike 0) aprovado e Spike 1 aceito (ADR-002) em 2026-12-19; falta o Spike 2.
+- [ ] **M0 — Spikes**: ambiente, Spike 1 (fiscal), Spike 2 (reprodução); ADRs atualizadas. Ambiente (Spike 0) aprovado e Spike 1 aceito (ADR-002) em 2026-12-19; Spike 2 feito em 2026-12-19 em Wholphin, YouTube e Disney+ (Moonfin pendente); falta decidir ADR-008/009.
 - [ ] **M1 — Motor**: `:core-policy` com regras de janela, limite, por app, precedência e testes dos cenários de `requisitos.md`.
 - [ ] **M2 — Fiscal + menu + PIN**: wake/boot → Wholphin, Home/Voltar → menu, bloqueio básico, PIN e tela de configurações.
 - [ ] **M3 — Limites por app** na configuração e no enforcement.
@@ -26,7 +26,10 @@
 - [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`, `connectedDebugAndroidTest`). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
-- [ ] Executar o Spike 2 no stick (ativar o ouvinte, dar play/pausa/avanço/sair em Wholphin, Moonfin, Disney+ e YouTube, registrar o resultado e decidir ADR-008/009). Dono: leonardo
+- [x] Executar o Spike 2 no stick em Wholphin, YouTube e Disney+. Dono: leonardo — leitura aprovada nos 3 apps, registrada em `spikes.md` (2026-12-19)
+- [ ] Spike 2: testar o Moonfin (pulado em 2026-12-19). Dono: leonardo
+- [ ] Decidir ADR-008 (contar reprodução ou primeiro plano) e ADR-009 (prorrogação automática) com os dados do Spike 2: autoplay do Disney+ emenda episódios na mesma sessão e o avanço pausa no YouTube/Disney+. Dono: leonardo
+- [ ] Spike 2: o logd do Fire OS descarta linhas do nosso app (marcas e snapshots faltando). Investigar antes de depender do log para diagnóstico. Dono: leonardo
 - [ ] Conferir com o controle real o Voltar na raiz do Moonfin e o botão de ligar/acordar (Spike 1 usou `input keyevent`). Dono: leonardo
 - [ ] Spike 1: o force-stop do app remove o serviço de acessibilidade da lista e ele não volta sozinho. Decidir como o adulto percebe e reativa (ex.: aviso na tela de configurações) antes do M2. Dono: leonardo
 - [ ] Spike 1: redirecionamento levou ~4,8 s em 3 de 8 casos medidos (Home da Amazon visível). Investigar antes do M2 (RF-04). Dono: leonardo
