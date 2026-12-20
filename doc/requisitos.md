@@ -33,7 +33,7 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 **RF-09 Precedência [DECIDIDO]** A regra mais restritiva sempre vence: o app só é liberado se estiver dentro da janela geral **e** da janela do app, e o tempo restante efetivo é `min(restante geral, restante do app)`.
 
-**RF-10 Contagem [DECIDIDO]** O tempo só conta enquanto um vídeo está **tocando** num app controlado (ADR-025). Menu, navegação dentro do app e pausa não contam. [PROPOSTO] App sem sessão de mídia legível (Moonfin, não testado no Spike 2) ou leitor de reprodução desligado: conta por primeiro plano fora do menu.
+**RF-10 Contagem [DECIDIDO]** O tempo só conta enquanto um vídeo está **tocando** num app controlado (ADR-025). Menu, navegação dentro do app e pausa não contam. App sem sessão de mídia legível (Moonfin, não testado no Spike 2) ou leitor de reprodução desligado: conta por primeiro plano fora do menu. Carregando ou buffering não conta.
 
 **RF-11 Aviso prévio [PROPOSTO]** Aviso visual (sem texto) antes de acabar o tempo; antecedência configurável (padrão 5 min).
 

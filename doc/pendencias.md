@@ -15,8 +15,7 @@
 - [ ] PIN de 6 dígitos (proposta) ou 4.
 - [ ] Antecedência padrão do aviso prévio (proposta: 5 min).
 - [ ] Prorrogação manual: valor padrão de N e expiração do crédito.
-- [x] Contar reprodução ativa ou primeiro plano — só reprodução, ADR-025 (2026-12-19)
-- [ ] App sem sessão de mídia legível (Moonfin) ou leitor desligado: contar por primeiro plano? (proposta na ADR-025)
+- [x] App sem sessão de mídia legível (Moonfin) ou leitor desligado: contar por primeiro plano? — sim, e buffering não conta; aceito pelo dono na ADR-025 (2026-12-19)
 - [ ] Retenção do log de uso e conteúdo do backup (sem PIN).
 - [ ] Fuso horário: usar o do dispositivo (proposta).
 
@@ -28,7 +27,6 @@
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
 - [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
 - [ ] Spike 2: testar o Moonfin (pulado em 2026-12-19). Dono: leonardo
-- [x] Decidir ADR-008 e ADR-009 com os dados do Spike 2. Dono: leonardo — só reprodução conta e prorrogação automática adiada, ADR-025 (2026-12-19)
 - [ ] Spike 2: o logd do Fire OS descarta linhas do nosso app (marcas e snapshots faltando). Investigar antes de depender do log para diagnóstico. Dono: leonardo
 - [ ] Conferir com o controle real o Voltar na raiz do Moonfin e o botão de ligar/acordar (Spike 1 usou `input keyevent`). Dono: leonardo
 - [ ] Spike 1: o force-stop do app remove o serviço de acessibilidade da lista e ele não volta sozinho. Decidir como o adulto percebe e reativa (ex.: aviso na tela de configurações) antes do M2. Dono: leonardo

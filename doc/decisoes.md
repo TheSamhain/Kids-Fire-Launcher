@@ -138,8 +138,8 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - A criança pode navegar nos apps sem gastar tempo; o limite vale só para vídeo.
 - Segundos de avanço (modo de arrastar a barra) não contam.
 - O motor precisa receber "está tocando" do fiscal; o leitor de reprodução (`NotificationListenerService`) passa a fazer parte do enforcement.
-- [PROPOSTO, falta decisão do dono] App sem sessão legível (Moonfin até ser testado) ou leitor desligado: contar por primeiro plano, que é mais restritivo.
-- [PROPOSTO] Buffering (6) e conectando (8) não contam.
+- App sem sessão legível (Moonfin até ser testado) ou leitor desligado: conta por primeiro plano fora do menu, que é mais restritivo (dono, 2026-12-19).
+- Buffering (6) e conectando (8) não contam (dono, 2026-12-19).
 - Cenários 11–14 de `requisitos.md` ficam adiados junto com o RF-13.
 
 ## Modelo para novas ADRs
