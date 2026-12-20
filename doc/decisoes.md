@@ -142,6 +142,11 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Buffering (6) e conectando (8) não contam (dono, 2026-12-19).
 - Cenários 11–14 de `requisitos.md` ficam adiados junto com o RF-13.
 
+## ADR-026 — Plugin Kotlin JVM no `:core-policy` · *proposta (aguarda confirmação do dono)*
+**Contexto:** a ADR-004 pede o motor em Kotlin puro, num módulo sem `android.*`. O `:app` compila Kotlin pelo suporte embutido do AGP 9, que não serve para um módulo JVM puro.
+**Decisão:** o `:core-policy` usa o plugin `org.jetbrains.kotlin.jvm`, na **mesma versão do Kotlin já fixada** no catálogo (`kotlin = 2.2.10`). Não é biblioteca de runtime: só compila o módulo. Testes com JUnit 4.13.2 (ADR-023).
+**Consequências:** nenhuma dependência nova no APK. Ao subir a versão do Kotlin, o plugin sobe junto. Feito em 2026-12-19 com o dono ausente, que pediu para trabalhar sozinho até a v1; por isso fica *proposta* até ele confirmar.
+
 ## Modelo para novas ADRs
 ```
 ## ADR-0XX — Título · *proposta|aceita|substituída por ADR-0YY*

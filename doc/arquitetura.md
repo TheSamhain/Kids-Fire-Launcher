@@ -70,6 +70,7 @@ fun evaluate(config: Config, usage: Usage, ctx: Context, clock: Clock): Decision
 - Persistir o uso a cada poucos segundos e a cada transição, para sobreviver a reboot ou morte do serviço.
 - Virada do dia: comparar `Usage.date` com a data atual (fuso do dispositivo) a cada avaliação.
 - Mudança de hora (`ACTION_TIME_CHANGED`), data anterior à data do build ou salto negativo → `InvalidClock` → bloqueia.
+- Parâmetros do motor (M1): `ClockGuard` considera inválida a hora anterior a 2026-12-01 ou mais de 5 min antes da maior hora já vista (marca d'água); relógio inválido bloqueia mesmo com crédito manual (ADR-007), e a saída do adulto é reconhecer a hora atual na configuração. `UsageAccountant` soma no máximo 5 s por vez (`MAX_TICK`), para um salto (aparelho dormiu, serviço travou) não cobrar tempo não assistido.
 
 ## Fluxos principais
 1. **Acordar**: o serviço recebe `SCREEN_ON` (o Fire OS volta ao último app, sem passar pela Home da Amazon) → o motor decide → abre Wholphin (se permitido) ou bloqueio. *(Spike 1)*

@@ -2,7 +2,7 @@
 
 ## Marcos
 - [ ] **M0 — Spikes**: ambiente, Spike 1 (fiscal), Spike 2 (reprodução); ADRs atualizadas. Ambiente (Spike 0) aprovado e Spike 1 aceito (ADR-002) em 2026-12-19; Spike 2 feito em 2026-12-19 em Wholphin, YouTube e Disney+ (Moonfin pendente); ADR-025 aceita.
-- [ ] **M1 — Motor**: `:core-policy` com regras de janela, limite, por app, precedência e testes dos cenários de `requisitos.md`.
+- [x] **M1 — Motor**: `:core-policy` com regras de janela, limite, por app, precedência e testes dos cenários de `requisitos.md` — 43 testes de JVM, cenários 1–10 e 15–18 (11–14 adiados, ADR-025) (2026-12-19)
 - [ ] **M2 — Fiscal + menu + PIN**: wake/boot → Wholphin, Home/Voltar → menu, bloqueio básico, PIN e tela de configurações.
 - [ ] **M3 — Limites por app** na configuração e no enforcement.
 - [ ] **M4 — Prorrogação** manual por PIN e aviso prévio (automática adiada, ADR-025).
@@ -10,12 +10,12 @@
 - [ ] **v2**: visual infantil, animações, som, refino do bloqueio.
 
 ## Decisões em aberto
+- [ ] Confirmar a ADR-026 (plugin Kotlin JVM no `:core-policy`, sem dependência de runtime).
 - [ ] Nome do projeto e ID do pacote (ADR-014).
 - [ ] Gesto oculto para abrir a configuração do adulto.
 - [ ] PIN de 6 dígitos (proposta) ou 4.
 - [ ] Antecedência padrão do aviso prévio (proposta: 5 min).
 - [ ] Prorrogação manual: valor padrão de N e expiração do crédito.
-- [x] App sem sessão de mídia legível (Moonfin) ou leitor desligado: contar por primeiro plano? — sim, e buffering não conta; aceito pelo dono na ADR-025 (2026-12-19)
 - [ ] Retenção do log de uso e conteúdo do backup (sem PIN).
 - [ ] Fuso horário: usar o do dispositivo (proposta).
 
@@ -25,7 +25,7 @@
 - [ ] O manifest tem `android:allowBackup="true"` (padrão do template). Antes de o PIN existir, decidir entre desligar o backup ou excluir os dados do PIN (`doc/seguranca.md`, regra 4). Dono: leonardo
 - [ ] Rodar no emulador os testes de tela da tela inicial provisória (`HomeScreenTest`, `connectedDebugAndroidTest`). Dono: leonardo
 - [ ] Definir a assinatura de release: onde fica o keystore (fora do repositório) e de onde vem a senha. Dono: leonardo
-- [ ] Criar o módulo `:core-policy` em `settings.gradle.kts` (hoje só existe `:app`). Dono: leonardo
+- [x] Criar o módulo `:core-policy` em `settings.gradle.kts`. Dono: leonardo — criado com o plugin Kotlin JVM (ADR-026, proposta) (2026-12-19)
 - [ ] Spike 2: testar o Moonfin (pulado em 2026-12-19). Dono: leonardo
 - [ ] Spike 2: o logd do Fire OS descarta linhas do nosso app (marcas e snapshots faltando). Investigar antes de depender do log para diagnóstico. Dono: leonardo
 - [ ] Conferir com o controle real o Voltar na raiz do Moonfin e o botão de ligar/acordar (Spike 1 usou `input keyevent`). Dono: leonardo

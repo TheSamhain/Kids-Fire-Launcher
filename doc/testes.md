@@ -18,6 +18,10 @@ Regra: **teste primeiro**. Mudou regra de negócio → atualizar `requisitos.md`
 ### Telas sem teste de tela
 - Tela inicial provisória (`HomeScreen`): testes escritos em `app/src/androidTest/.../HomeScreenTest.kt` e compilando, mas ainda não rodados no emulador (não solicitado). Registrada em 2026-12-19.
 
+## Testes do motor (`:core-policy`)
+- JUnit 4.13.2 em `core-policy/src/test/`. Rodam com `./gradlew :core-policy:test` (ou `./gradlew test`), sem emulador.
+- `PolicyEngineTest`: cenários de `requisitos.md` (1–10, 15–18) e aviso prévio. `TimeRuleTest`: validação e janela. `UsageAccountantTest`: soma do uso, virada do dia e crédito. `ClockGuardTest`: relógio inválido. `CountingPolicyTest`: o que conta como uso (ADR-025).
+
 ## Testes de JVM do `:app`
 - JUnit 4.13.2 (`testImplementation`, ADR-023) em `app/src/test/`. Rodam com `./gradlew test`, sem emulador. Usos: `RedirectDeciderTest` (Spike 1) e `PlaybackMathTest` (Spike 2).
 
