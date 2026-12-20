@@ -1,0 +1,4 @@
+<resources>
+    <!-- Fundo da janela enquanto a tela em Compose carrega: evita o clarão branco (mesma cor do topo do menu). -->
+    <color name="window_background">#FF4FC3F7</color>
+</resources>

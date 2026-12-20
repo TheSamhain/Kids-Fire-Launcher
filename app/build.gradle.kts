@@ -38,6 +38,8 @@ android {
 }
 
 dependencies {
+    // Motor de política (Kotlin puro, ADR-004).
+    implementation(project(":core-policy"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.appcompat)

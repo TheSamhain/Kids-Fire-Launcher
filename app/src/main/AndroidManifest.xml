@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Manifest da v1. Nenhum uses-permission próprio e nada de INTERNET (ADR-003).
+    Os dois serviços são protegidos por permissões BIND_* que só o sistema tem; o adulto os
+    ativa por ADB (doc/desenvolvimento.md). Impactos em doc/seguranca.md.
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -9,16 +14,38 @@
         android:name="android.software.leanback"
         android:required="false" />
 
+    <!--
+        Lista dinâmica de apps (ADR-028): enxergar os apps com ícone na tela inicial. No Android 11+
+        isto é necessário para listar e abrir os apps; não é permissão (sem uses-permission).
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!--
+        allowBackup=false: o hash do PIN e o uso não saem do aparelho por backup
+        (doc/seguranca.md, regra 4; ADR-027 proposta).
+    -->
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:banner="@mipmap/ic_launcher"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.KidsFireLauncher">
+
+        <!-- Menu da criança (RF-03). -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -26,6 +53,47 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Bloqueio (RF-12) e área do adulto (RF-06): só o próprio app abre. -->
+        <activity
+            android:name=".ui.BlockActivity"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AdultActivity"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+
+        <!--
+            Fiscal (ADR-002). BIND_ACCESSIBILITY_SERVICE: só o sistema se liga ao serviço.
+            exported=true é exigido para o sistema achar o serviço pelo intent-filter.
+        -->
+        <service
+            android:name=".enforcement.GuardService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!--
+            Leitor de reprodução (ADR-025): ouvinte de notificações usado só para ler as
+            MediaSessions. BIND_NOTIFICATION_LISTENER_SERVICE: só o sistema se liga.
+        -->
+        <service
+            android:name=".enforcement.PlaybackListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

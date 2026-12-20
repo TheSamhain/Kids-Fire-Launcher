@@ -16,10 +16,22 @@ Abra um issue com:
 ## Tratamento de erros no app
 - Erro interno → falha aberta (ADR-007) e registro do erro.
 - Relógio inválido/config ambígua → falha fechada, com bloqueio e registro do motivo.
-- Armazenamento corrompido → restaurar padrões seguros (sem apps liberados além dos 3) e avisar o adulto na próxima abertura da configuração.
+- Configuração corrompida → regra impossível, que bloqueia tudo, e nenhum app liberado (falha fechada, ADR-027); o adulto reconfigura pela tela de configurações. Uso do dia corrompido → conta o dia como esgotado.
 
 ## Erros conhecidos
-_Nenhum registrado ainda._ Formato:
+ERR-001 — Fiscal conectado, mas sem eventos, depois de atualizar o app
+Estado: aberto (causa NÃO VERIFICADA)
+Sintoma: depois de `adb install -r`, o log mostra "guard connected", mas Home não leva ao menu e nada é registrado. Visto 2 vezes em 2026-12-19 (Fire OS 7.7.1.8).
+Causa: não investigada. Desligar e religar só `accessibility_enabled` não resolve.
+Contorno: reativar o serviço (`desenvolvimento.md` §5) e conferir apertando Home; se não levar ao menu, repetir a reativação.
+
+ERR-002 — Fiscal não conecta depois de limpar os dados do app
+Estado: aberto (causa NÃO VERIFICADA)
+Sintoma: depois de `adb shell pm clear` no app, o serviço aparece habilitado nas configurações, mas `dumpsys accessibility` mostra a lista vazia; a reativação não resolve.
+Causa: não investigada.
+Contorno: reiniciar o stick (`adb reboot`); depois do reinício, o serviço conectou sozinho (2026-12-19).
+
+Formato:
 ```
 ERR-001 — Título
 Estado: aberto | em análise | resolvido (versão)

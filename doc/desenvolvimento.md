@@ -62,7 +62,14 @@ chmod +x scripts/ia/*.sh .githooks/pre-commit .claude/hooks/*.sh
    adb install -r app/build/outputs/apk/debug/app-debug.apk
    adb logcat -s KidLauncher
    ```
-4. Ativações por ADB (serviço de acessibilidade etc.): ver `spikes.md`. Os comandos exatos são confirmados no aparelho.
+4. Ativar o fiscal e o leitor de reprodução (verificado no stick, 2026-12-19). Não há tela do Fire OS para isso; é por ADB:
+   ```bash
+   adb shell settings put secure enabled_accessibility_services com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.enforcement.GuardService
+   adb shell settings put secure accessibility_enabled 1
+   adb shell cmd notification allow_listener com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.enforcement.PlaybackListener
+   ```
+   **Depois de cada `adb install -r`**, reative o fiscal (ERR-001): `adb shell settings put secure enabled_accessibility_services '""'`, espere uns 3 s e rode as duas primeiras linhas acima. Confira apertando Home: deve abrir o menu do app. Se não abrir, repita. Depois de `pm clear`, só reiniciar o stick resolveu (ERR-002). Evite ligar e desligar o serviço muitas vezes seguidas (RescueParty, `pendencias.md`).
+   Primeiro uso: no menu, aperte Menu (≡) 3 vezes, crie o PIN e libere os apps na grade da configuração.
 5. **Desligar a depuração ADB** ao terminar (`restricoes.md` §2, `seguranca.md`).
 
 ## 6. Variáveis de ambiente e credenciais

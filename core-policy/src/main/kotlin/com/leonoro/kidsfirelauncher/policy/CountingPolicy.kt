@@ -8,6 +8,17 @@ object CountingPolicy {
     /** Código de "tocando" do `PlaybackState` do Android (STATE_PLAYING). */
     const val STATE_PLAYING = 3
 
+    /** Código de "pausado" do `PlaybackState` do Android (STATE_PAUSED). */
+    const val STATE_PAUSED = 2
+
+    /**
+     * Estado que vale para a contagem. "Tocando" com velocidade 0 (ou negativa) é tratado como
+     * pausado: o YouTube informa assim enquanto a criança só navega (visto no stick na v1).
+     */
+    fun effectiveState(state: Int?, speed: Float?): Int? =
+        if (state == STATE_PLAYING && speed != null && speed <= 0f) STATE_PAUSED else state
+
+
     /**
      * @param isControlledApp o app em primeiro plano é um app do menu (fora do menu não conta).
      * @param playbackReadable o leitor de reprodução está ligado e o app expõe a sessão de mídia.

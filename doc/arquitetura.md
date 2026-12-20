@@ -1,6 +1,6 @@
 # Arquitetura
 
-> Estado: **proposta**. Depende dos Spikes 1 e 2 (`spikes.md`). Mudanças viram ADR.
+> Estado: **v1 implementada** (2026-12-19, KAN-5). As seções "Módulos" e "Classes da v1" descrevem o código atual; o contrato abaixo foi o rascunho inicial (o real está em `core-policy/.../Model.kt`). Mudanças viram ADR.
 
 ## Ideia central
 O app **não substitui** o launcher da Amazon (ADR-002). Ele é um **fiscal**: um serviço de acessibilidade observa qual app está em primeiro plano, um **motor de política puro** decide o que é permitido, e o fiscal executa a decisão (deixar, avisar, redirecionar ao menu, bloquear).
@@ -8,7 +8,7 @@ O app **não substitui** o launcher da Amazon (ADR-002). Ele é um **fiscal**: u
 ## Visão geral
 
 ```
- Controle remoto ─► Fire OS ─► apps: Wholphin | Moonfin | Disney+ | YouTube | Launcher Amazon | Settings
+ Controle remoto ─► Fire OS ─► apps liberados pelo adulto | Launcher Amazon | Settings | outros
                                       │ eventos de janela
                                       ▼
                         ┌────────────────────────────┐
@@ -31,15 +31,27 @@ O app **não substitui** o launcher da Amazon (ADR-002). Ele é um **fiscal**: u
 
 ## Módulos
 **`:core-policy`** (Kotlin JVM, sem `android.*`)
-- Modelos: `TimeRule`, `AppRule`, `Config`, `Usage`, `Context`, `Decision`.
-- `Clock` (interface) e `PolicyEngine`.
+- Modelos (`Model.kt`): `Clock`, `TimeRule`, `AppRule`, `PolicyConfig`, `Usage`, `Decision`, `BlockReason`.
+- `PolicyEngine` (decide), `UsageAccountant` (soma uso e crédito), `ClockGuard` (relógio válido), `CountingPolicy` (o que conta como uso).
 - Testes rápidos em JVM, sem emulador.
 
-**`:app`** (Android)
-- `enforcement/`: `GuardAccessibilityService`, `ForegroundTracker`, `UsageAccountant`, `MediaObserver` (NotificationListener + MediaSession, se o Spike 2 aprovar), `Enforcer`, `BootReceiver`.
-- `data/`: `ConfigRepository` (DataStore), `UsageRepository`, `PinStore`, `UsageLog`.
-- `ui/`: `MenuActivity`, `BlockActivity`, `SettingsActivity`, `PinScreen` (Compose for TV).
-- `security/`: hash do PIN, limitador de tentativas.
+**`:app`** (Android). Classes da v1:
+- `enforcement/`
+  - `GuardService`: o serviço de acessibilidade, o "fiscal". Recebe as trocas de janela e o liga/desliga da tela, roda um tique por segundo e executa as ações.
+  - `GuardCore`: Kotlin puro, testado na JVM. Decide o que fazer em cada evento: abrir o menu, abrir o app inicial, pausar, bloquear ou avisar.
+  - `ForegroundClassifier`: classifica cada janela em nossa, Home, controlada, proibida ou ignorada.
+  - `PlaybackListener` + `PlaybackRegistry`: ouvinte de notificações que só lê as MediaSessions.
+- `data/`
+  - `Repository`: SharedPreferences privadas. Guarda configuração, uso, marca d'água do relógio, pausa e PIN.
+  - `SettingsCodec` (`AppSettings` com app inicial) e `UsageCodec`.
+  - `AppCatalog`: monta a grade do adulto e o menu da criança a partir dos apps instalados (ADR-028).
+  - `KnownApps`: apps com leitura de reprodução verificada.
+- `security/`: `PinHasher` (PBKDF2) e `PinAttemptLimiter` (bloqueio progressivo).
+- `ui/`
+  - `MainActivity` + `MenuScreen`: o menu da criança.
+  - `BlockActivity`: a tela de bloqueio.
+  - `AdultActivity`: PIN, configuração e prorrogação, com `PinPad`, `SettingsScreen` (grade de apps e detalhe), `SettingsEditor` (contas dos controles, puro) e `InstalledApps` (consulta ao PackageManager).
+  - `WarningOverlay`: o selo ⏳.
 
 ## Contrato do motor (pseudo-código)
 ```kotlin

@@ -124,7 +124,7 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 **Decisão:** `junit:junit:4.13.2` (versão fixada no catalog) como `testImplementation`. É o padrão dos templates Android e funciona com o runner já usado nos testes de tela.
 **Consequências:** não entra no APK nem muda permissões. O futuro `:core-policy` deve usar a mesma biblioteca, salvo nova ADR.
 
-## ADR-024 — Wholphin como app principal; Moonfin vira secundário · *aceita*
+## ADR-024 — Wholphin como app principal; Moonfin vira secundário · *aceita (lista fixa de 4 apps substituída pela ADR-028)*
 **Contexto:** o RF-01 abria o Moonfin ao ligar/acordar. Em 2026-12-19 o dono decidiu trocar o app principal pelo Wholphin (pacote `com.github.damontecres.wholphin`, visto no `pm list packages` do stick).
 **Decisão:** ao ligar/acordar abre o **Wholphin**; Voltar na tela inicial dele leva ao menu. O **Moonfin** continua instalado e no menu, como app secundário, com as mesmas regras de horário e tempo de Disney+ e YouTube. Menu da v1 com 4 apps.
 **Consequências:** RF-01, RF-02, RF-03, cenários de aceite e roteiro manual passam a citar o Wholphin. O comportamento de Voltar na raiz e os dados de reprodução (Spike 2) precisam ser verificados também no Wholphin: **NÃO VERIFICADO**. Onde a ADR-008 fala em "3 apps", leia-se os 4 apps do menu.
@@ -146,6 +146,33 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 **Contexto:** a ADR-004 pede o motor em Kotlin puro, num módulo sem `android.*`. O `:app` compila Kotlin pelo suporte embutido do AGP 9, que não serve para um módulo JVM puro.
 **Decisão:** o `:core-policy` usa o plugin `org.jetbrains.kotlin.jvm`, na **mesma versão do Kotlin já fixada** no catálogo (`kotlin = 2.2.10`). Não é biblioteca de runtime: só compila o módulo. Testes com JUnit 4.13.2 (ADR-023).
 **Consequências:** nenhuma dependência nova no APK. Ao subir a versão do Kotlin, o plugin sobe junto. Feito em 2026-12-19 com o dono ausente, que pediu para trabalhar sozinho até a v1; por isso fica *proposta* até ele confirmar.
+
+## ADR-027 — Escolhas de implementação da v1 · *proposta (aguarda confirmação do dono)*
+**Contexto:** a v1 (M2–M4, KAN-5) foi implementada em 2026-12-19 com o dono ausente. Onde `requisitos.md` e `pendencias.md` tinham propostas, a v1 adotou a proposta para não travar; o dono confirma ou troca depois.
+**Decisão:**
+- **Persistência em SharedPreferences** com formato de texto próprio (`SettingsCodec`, `UsageCodec`), em vez de DataStore: evita dependência nova (regra 3) e o formato é testável na JVM. Configuração corrompida → regra impossível, que o motor bloqueia (falha fechada, ADR-007).
+- **`android:allowBackup="false"`**: o hash do PIN e o uso não saem do aparelho por backup (regra 4).
+- **Gesto oculto do adulto:** botão Menu (≡) do controle 3 vezes em até 2 s, no menu do app.
+- **PIN de 6 dígitos**, PBKDF2WithHmacSHA256 com 60 000 iterações e salt de 16 bytes (a calibração no stick para < 500 ms ainda falta). Bloqueio após 5 erros: 30 s, dobrando a cada rodada, até 1 h; persistente e medido com relógio monotônico e de parede.
+- **Aviso prévio padrão de 5 min**, mostrado como selo ⏳ no canto (`TYPE_ACCESSIBILITY_OVERLAY`, sem permissão de sobreposição), uma vez por app por período de aviso.
+- **Prorrogação manual:** padrão de 15 min (opções 15/30/60), o crédito vale para qualquer app liberado e **expira à meia-noite**. Relógio inválido bloqueia mesmo com crédito.
+- **Fuso horário do aparelho.**
+- **RF-05:** app com ícone na tela inicial e fora da lista liberada é tratado como proibido e leva ao menu. Settings, Appstore e configurações rápidas sempre levam ao menu.
+- **Boot sem `RECEIVE_BOOT_COMPLETED`:** se o fiscal conecta com o aparelho ligado há menos de 3 min, age como se a tela tivesse acabado de ligar (RF-01).
+- **Pausa de manutenção do fiscal:** 15 min pela configuração; pausa maior que 30 min é ignorada.
+- **"Tocando" com velocidade 0 conta como pausado:** o YouTube informa estado 3 com velocidade 0 enquanto a criança só navega (visto no stick, 2026-12-19).
+**Consequências:** nenhuma permissão nova e nenhuma dependência nova. Cada item pode virar *aceito* ou ser trocado pelo dono; trocar um valor é mudança pequena e testada.
+
+## ADR-028 — Lista dinâmica de apps · *aceita*
+**Contexto:** o menu da v1 tinha 4 apps fixos no código (ADR-024). Em 2026-12-19 o dono pediu que o app sirva para qualquer Fire TV: a lista vem dos apps instalados, e o adulto escolhe quais liberar.
+**Decisão (dono, 2026-12-19):**
+- A configuração mostra uma **grade com todos os apps instalados** que têm ícone na tela inicial (TV e celular), com os **liberados primeiro** e os outros marcados com 🚫. Ficam de fora o nosso app, a Home da Amazon, as configurações e a Appstore.
+- Clicar num app abre a tela dele: **aparece no menu** (sim/não), **abrir ao ligar** e a regra de horário e limite.
+- **Primeira instalação: nenhum app liberado** e nenhum app inicial. O menu mostra uma instrução para o adulto.
+- **App inicial:** a opção "abrir ao ligar" na tela do app; só um por vez; marcar também libera o app. Sem app marcado (ou com ele desligado), ligar ou acordar abre o nosso menu.
+- **Contagem de app novo:** tempo inteiro em primeiro plano (ADR-025). Só Wholphin, Disney+ e YouTube, com leitura verificada no Spike 2, contam apenas reprodução.
+- Para enxergar os apps no Android 11+ (Fire OS 8), o manifest declara `<queries>` por intent (MAIN + LAUNCHER/LEANBACK_LAUNCHER). Não é permissão.
+**Consequências:** sai do código a lista fixa de apps e do app principal. App desinstalado some da grade e do menu, mas a regra dele fica guardada. Configuração gravada antes desta ADR continua sendo lida (chave `main` ausente = sem app inicial). Um app liberado que abre outros (ex.: navegador) fica sob responsabilidade do adulto.
 
 ## Modelo para novas ADRs
 ```

@@ -21,6 +21,9 @@
 | permissões em `app.json` | `AndroidManifest.xml` |
 | Metro / hot reload | Compose Preview, Apply Changes |
 | `console.log` | `Log.d("KidLauncher", ...)` e Logcat |
+| módulo singleton (`export const x = {...}`) | `object X { ... }` (ex.: `KnownApps`, `AppCatalog`) |
+| `localStorage` | `SharedPreferences` (o `Repository` guarda texto lá) |
+| tratar o botão Voltar (`popstate`, `BackHandler` do RN) | `BackHandler { ... }` dentro de um `@Composable` |
 
 ## Conceitos Android que aparecem aqui
 - **Activity**: uma tela. `MenuActivity`, `BlockActivity`, `SettingsActivity`.

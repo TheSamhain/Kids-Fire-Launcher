@@ -1,5 +1,6 @@
 package com.leonoro.kidsfirelauncher.policy
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -44,5 +45,24 @@ class CountingPolicyTest {
     fun unreadableAppCountsWholeForegroundTime() {
         assertTrue(CountingPolicy.shouldCount(true, false, null))
         assertTrue(CountingPolicy.shouldCount(true, false, paused))
+    }
+
+    // O quê: "tocando" com velocidade zero vira "pausado"; com velocidade normal continua "tocando".
+    // Por quê: no stick, o YouTube informa estado 3 (tocando) com velocidade 0 enquanto a
+    //          criança só navega (visto na v1, 2026-12-19); isso não pode gastar tempo (cenário 6a).
+    @Test
+    fun playingAtZeroSpeedIsNotPlaying() {
+        assertEquals(CountingPolicy.STATE_PAUSED, CountingPolicy.effectiveState(CountingPolicy.STATE_PLAYING, 0f))
+        assertEquals(CountingPolicy.STATE_PLAYING, CountingPolicy.effectiveState(CountingPolicy.STATE_PLAYING, 1f))
+        assertFalse(CountingPolicy.shouldCount(true, true, CountingPolicy.effectiveState(CountingPolicy.STATE_PLAYING, 0f)))
+    }
+
+    // O quê: outros estados e sessão ausente passam sem mudança.
+    // Por quê: a correção vale só para o caso "tocando parado"; pausa e buffering já não contam.
+    @Test
+    fun otherStatesAreUnchanged() {
+        assertEquals(2, CountingPolicy.effectiveState(2, 0f))
+        assertEquals(6, CountingPolicy.effectiveState(6, 0f))
+        assertEquals(null, CountingPolicy.effectiveState(null, null))
     }
 }

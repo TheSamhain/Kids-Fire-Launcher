@@ -1,4 +1,0 @@
-<resources>
-    <!-- Spike 1: descrição exibida ao adulto nas configurações de acessibilidade -->
-    <string name="spike_accessibility_service_description">Protótipo: observa qual app está aberto e volta ao menu quando aparece a tela inicial da Amazon.</string>
-</resources>
