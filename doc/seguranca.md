@@ -25,7 +25,7 @@
 **Disponibilidade também é segurança:** o pior bug é trancar a TV por engano ou deixá-la livre. Daí os testes de motor e a falha segura (ADR-007).
 
 ## Especificação do PIN
-- 6 dígitos (4 permitido só por decisão do dono) [PROPOSTO, implementado na v1, ADR-027].
+- 6 dígitos (4 permitido só por decisão do dono) [DECIDIDO, ADR-027].
 - Hash com `PBKDF2WithHmacSHA256`, salt aleatório de 16 bytes; v1 com 60 000 iterações, ainda **sem calibração** no stick (alvo < 500 ms por verificação, pendência).
 - Opcional: vincular o hash a uma chave do Android Keystore.
 - Bloqueio progressivo: após 5 erros, 30 s, dobrando a cada nova rodada; contador **persistente**, medido com relógio monotônico e relógio de parede.
@@ -60,3 +60,4 @@ Perguntas obrigatórias: o PIN aparece em algum log ou estado? Alguma permissão
   - **Ameaças novas.**
     - O adulto pode liberar um app que abre outros (navegador, loja de terceiros). A responsabilidade é dele; a grade esconde Settings, Appstore e Home.
     - Depois de atualizar o app, o fiscal pode ficar sem eventos (ERR-001), e a criança veria a Home da Amazon até a reativação. É falha aberta e não dá tempo extra.
+- **2026-12-20, prorrogação de 10 em 10 (KAN-12, ADR-029):** o crédito manual por PIN passa a ser de 10 a 60 min por vez (antes o padrão podia ir até 120). Não toca o PIN, o manifest nem as permissões. Valor antigo salvo é ajustado à opção mais próxima, sem falha.

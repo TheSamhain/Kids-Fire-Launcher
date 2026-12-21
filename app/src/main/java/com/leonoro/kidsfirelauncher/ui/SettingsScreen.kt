@@ -171,9 +171,9 @@ fun SettingsScreen(
         )
         ValueRow(
             stringResource(R.string.settings_extension_default),
-            minutesText(settings.extensionMinutes),
+            minutesText(SettingsEditor.normalizeExtension(settings.extensionMinutes)),
             onStep = { forward ->
-                settings = settings.copy(extensionMinutes = SettingsEditor.stepMinutes(settings.extensionMinutes, forward, 5, 5, 120))
+                settings = settings.copy(extensionMinutes = SettingsEditor.stepExtension(settings.extensionMinutes, forward))
             },
         )
 

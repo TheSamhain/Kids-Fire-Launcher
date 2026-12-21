@@ -36,6 +36,23 @@ object SettingsEditor {
         return Duration.ofMinutes(minutes.coerceIn(LIMIT_STEP_MINUTES, MAX_LIMIT_MINUTES))
     }
 
+    /** Opções da prorrogação manual: de 10 em 10 min, de 10 a 60 (KAN-12, ADR-029). */
+    const val EXTENSION_STEP = 10
+    val EXTENSION_OPTIONS: List<Int> = (10..60 step EXTENSION_STEP).toList()
+
+    /** Valor salvo fora das opções (ex.: 15, de antes da KAN-12) vira a opção mais próxima. */
+    fun normalizeExtension(minutes: Int): Int =
+        ((minutes + EXTENSION_STEP / 2) / EXTENSION_STEP * EXTENSION_STEP)
+            .coerceIn(EXTENSION_OPTIONS.first(), EXTENSION_OPTIONS.last())
+
+    /** Avança ou recua o padrão da prorrogação entre as opções. */
+    fun stepExtension(minutes: Int, forward: Boolean): Int {
+        val current = normalizeExtension(minutes)
+        // Valor antigo fora das opções: o primeiro passo só o encaixa na opção mais próxima.
+        if (current != minutes) return current
+        return stepMinutes(current, forward, EXTENSION_STEP, EXTENSION_OPTIONS.first(), EXTENSION_OPTIONS.last())
+    }
+
     /** Minutos simples (aviso, prorrogação), entre min e max. */
     fun stepMinutes(value: Int, forward: Boolean, step: Int, min: Int, max: Int): Int =
         (value + if (forward) step else -step).coerceIn(min, max)

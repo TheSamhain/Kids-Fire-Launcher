@@ -142,12 +142,12 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - Buffering (6) e conectando (8) não contam (dono, 2026-12-19).
 - Cenários 11–14 de `requisitos.md` ficam adiados junto com o RF-13.
 
-## ADR-026 — Plugin Kotlin JVM no `:core-policy` · *proposta (aguarda confirmação do dono)*
+## ADR-026 — Plugin Kotlin JVM no `:core-policy` · *aceita*
 **Contexto:** a ADR-004 pede o motor em Kotlin puro, num módulo sem `android.*`. O `:app` compila Kotlin pelo suporte embutido do AGP 9, que não serve para um módulo JVM puro.
 **Decisão:** o `:core-policy` usa o plugin `org.jetbrains.kotlin.jvm`, na **mesma versão do Kotlin já fixada** no catálogo (`kotlin = 2.2.10`). Não é biblioteca de runtime: só compila o módulo. Testes com JUnit 4.13.2 (ADR-023).
-**Consequências:** nenhuma dependência nova no APK. Ao subir a versão do Kotlin, o plugin sobe junto. Feito em 2026-12-19 com o dono ausente, que pediu para trabalhar sozinho até a v1; por isso fica *proposta* até ele confirmar.
+**Consequências:** nenhuma dependência nova no APK. Ao subir a versão do Kotlin, o plugin sobe junto. Feito em 2026-12-19 com o dono ausente, que pediu para trabalhar sozinho até a v1; por isso ficou *proposta* até ele confirmar. Aceita pelo dono em 2026-12-20.
 
-## ADR-027 — Escolhas de implementação da v1 · *proposta (aguarda confirmação do dono)*
+## ADR-027 — Escolhas de implementação da v1 · *aceita; valores da prorrogação substituídos pela ADR-029*
 **Contexto:** a v1 (M2–M4, KAN-5) foi implementada em 2026-12-19 com o dono ausente. Onde `requisitos.md` e `pendencias.md` tinham propostas, a v1 adotou a proposta para não travar; o dono confirma ou troca depois.
 **Decisão:**
 - **Persistência em SharedPreferences** com formato de texto próprio (`SettingsCodec`, `UsageCodec`), em vez de DataStore: evita dependência nova (regra 3) e o formato é testável na JVM. Configuração corrompida → regra impossível, que o motor bloqueia (falha fechada, ADR-007).
@@ -155,13 +155,13 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 - **Gesto oculto do adulto:** botão Menu (≡) do controle 3 vezes em até 2 s, no menu do app.
 - **PIN de 6 dígitos**, PBKDF2WithHmacSHA256 com 60 000 iterações e salt de 16 bytes (a calibração no stick para < 500 ms ainda falta). Bloqueio após 5 erros: 30 s, dobrando a cada rodada, até 1 h; persistente e medido com relógio monotônico e de parede.
 - **Aviso prévio padrão de 5 min**, mostrado como selo ⏳ no canto (`TYPE_ACCESSIBILITY_OVERLAY`, sem permissão de sobreposição), uma vez por app por período de aviso.
-- **Prorrogação manual:** padrão de 15 min (opções 15/30/60), o crédito vale para qualquer app liberado e **expira à meia-noite**. Relógio inválido bloqueia mesmo com crédito.
+- **Prorrogação manual:** padrão de 15 min (opções 15/30/60; trocado pela ADR-029), o crédito vale para qualquer app liberado e **expira à meia-noite**. Relógio inválido bloqueia mesmo com crédito.
 - **Fuso horário do aparelho.**
 - **RF-05:** app com ícone na tela inicial e fora da lista liberada é tratado como proibido e leva ao menu. Settings, Appstore e configurações rápidas sempre levam ao menu.
 - **Boot sem `RECEIVE_BOOT_COMPLETED`:** se o fiscal conecta com o aparelho ligado há menos de 3 min, age como se a tela tivesse acabado de ligar (RF-01).
 - **Pausa de manutenção do fiscal:** 15 min pela configuração; pausa maior que 30 min é ignorada.
 - **"Tocando" com velocidade 0 conta como pausado:** o YouTube informa estado 3 com velocidade 0 enquanto a criança só navega (visto no stick, 2026-12-19).
-**Consequências:** nenhuma permissão nova e nenhuma dependência nova. Cada item pode virar *aceito* ou ser trocado pelo dono; trocar um valor é mudança pequena e testada.
+**Consequências:** nenhuma permissão nova e nenhuma dependência nova. Cada item pode virar *aceito* ou ser trocado pelo dono; trocar um valor é mudança pequena e testada. Aceita pelo dono em 2026-12-20, com a troca dos valores da prorrogação (ADR-029).
 
 ## ADR-028 — Lista dinâmica de apps · *aceita*
 **Contexto:** o menu da v1 tinha 4 apps fixos no código (ADR-024). Em 2026-12-19 o dono pediu que o app sirva para qualquer Fire TV: a lista vem dos apps instalados, e o adulto escolhe quais liberar.
@@ -181,3 +181,8 @@ Nome provisório "Kid Launcher". Definir nome e ID do pacote ao criar o projeto 
 **Decisão:**
 **Consequências:**
 ```
+
+## ADR-029 — Prorrogação manual de 10 em 10 min · *aceita*
+**Contexto:** a ADR-027 propôs a prorrogação manual com padrão de 15 min e opções 15/30/60. Ao aceitar a ADR-027 (2026-12-20, KAN-12), o dono trocou esses valores.
+**Decisão (dono, 2026-12-20):** a prorrogação manual vai **de 10 em 10 min, de 10 a 60** (opções 10, 20, 30, 40, 50 e 60 na tela 🔑). O "padrão" da configuração também anda de 10 em 10, nessa faixa, e só define onde o foco começa. Padrão da primeira instalação: 10 min. O resto da ADR-027 continua (crédito para qualquer app liberado, expira à meia-noite).
+**Consequências:** valor salvo antes (ex.: 15) é lido sem erro e mostrado como a opção mais próxima (15 → 20); o primeiro passo na configuração só o encaixa. O formato salvo não muda. Nenhuma permissão nem dependência nova.
