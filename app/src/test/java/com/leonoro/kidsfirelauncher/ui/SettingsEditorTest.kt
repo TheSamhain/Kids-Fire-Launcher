@@ -100,4 +100,38 @@ class SettingsEditorTest {
         val result = SettingsEditor.setRule(start, "b", rule)
         assertEquals(listOf(AppRule("a"), AppRule("b", rule = rule)), result.policy.apps)
     }
+    // O quê: a tela de prorrogação oferece de 10 em 10 min, de 10 a 60.
+    // Por quê: decisão do dono (KAN-12, ADR-029) para a prorrogação manual (RF-14).
+    @Test
+    fun extensionOptionsGoFromTenToSixtyByTen() {
+        assertEquals(listOf(10, 20, 30, 40, 50, 60), SettingsEditor.EXTENSION_OPTIONS)
+    }
+
+    // O quê: o valor padrão da prorrogação anda de 10 em 10 e não sai de 10–60.
+    // Por quê: o adulto não pode configurar um padrão fora das opções da tela de prorrogação.
+    @Test
+    fun extensionDefaultStepsByTenWithinRange() {
+        assertEquals(20, SettingsEditor.stepExtension(10, forward = true))
+        assertEquals(10, SettingsEditor.stepExtension(10, forward = false))
+        assertEquals(60, SettingsEditor.stepExtension(60, forward = true))
+        assertEquals(50, SettingsEditor.stepExtension(60, forward = false))
+    }
+
+    // O quê: valor salvo antes da KAN-12 (ex.: 15, 5, 120) vira a opção válida mais próxima.
+    // Por quê: o stick já tem configuração salva com 15 min; ela continua funcionando sem reconfigurar.
+    @Test
+    fun oldExtensionValueIsNormalized() {
+        assertEquals(20, SettingsEditor.normalizeExtension(15))
+        assertEquals(10, SettingsEditor.normalizeExtension(5))
+        assertEquals(60, SettingsEditor.normalizeExtension(120))
+        assertEquals(30, SettingsEditor.normalizeExtension(30))
+        assertEquals(20, SettingsEditor.stepExtension(15, forward = false))
+    }
+
+    // O quê: a primeira instalação sugere 10 min de prorrogação.
+    // Por quê: o antigo padrão (15) não é mais uma opção válida (KAN-12).
+    @Test
+    fun defaultExtensionIsTenMinutes() {
+        assertEquals(10, AppSettings.defaults().extensionMinutes)
+    }
 }

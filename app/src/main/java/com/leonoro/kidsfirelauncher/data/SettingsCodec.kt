@@ -11,13 +11,13 @@ import java.time.LocalTime
  */
 data class AppSettings(
     val policy: PolicyConfig,
-    /** Minutos sugeridos na prorrogação manual (RF-14). Proposta: 15. */
+    /** Minutos sugeridos na prorrogação manual (RF-14). De 10 em 10, de 10 a 60 (KAN-12). */
     val extensionMinutes: Int = DEFAULT_EXTENSION_MINUTES,
     /** App que abre ao ligar ou acordar (RF-01). null = abre o nosso menu. */
     val mainApp: String? = null,
 ) {
     companion object {
-        const val DEFAULT_EXTENSION_MINUTES = 15
+        const val DEFAULT_EXTENSION_MINUTES = 10
 
         /** Primeira instalação: nenhum app liberado e sem app inicial (ADR-028). */
         fun defaults(): AppSettings = AppSettings(PolicyConfig())

@@ -149,23 +149,25 @@ class AdultActivity : ComponentActivity() {
     /** Prorrogação manual (RF-14): +N minutos de uso, mesmo fora da janela ou do limite. */
     @Composable
     private fun ExtendScreen() {
-        val default = repository.settings().extensionMinutes
-        val options = listOf(default, 15, 30, 60).distinct()
+        // De 10 em 10 min, de 10 a 60 (KAN-12); o foco começa no padrão escolhido pelo adulto.
+        val default = SettingsEditor.normalizeExtension(repository.settings().extensionMinutes)
+        val options = SettingsEditor.EXTENSION_OPTIONS
         val first = remember { FocusRequester() }
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
             Text(getString(R.string.extend_title), fontSize = 32.sp, color = Color.White)
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                options.forEachIndexed { index, minutes ->
+                options.forEach { minutes ->
                     AdultButton(
                         getString(R.string.extend_option, minutes),
-                        if (index == 0) Modifier.focusRequester(first) else Modifier,
+                        if (minutes == default) Modifier.focusRequester(first) else Modifier,
                     ) {
                         repository.grantCredit(minutes, LocalDate.now())
                         finishToMenu()
                     }
                 }
-                AdultButton(getString(R.string.settings_exit)) { finishToMenu() }
             }
+            // Sair numa linha própria: 6 opções + Sair não cabem com folga numa linha da TV.
+            AdultButton(getString(R.string.settings_exit)) { finishToMenu() }
         }
         LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     }

@@ -76,7 +76,7 @@ Todos os cenários da tabela de `requisitos.md` mais:
 | Abrir app instalado e não liberado (ex.: Pluto TV) | Menu do app |
 | Configuração: liberar app na grade, marcar "abrir ao ligar", salvar | App no menu (app inicial primeiro); acordar abre o app inicial |
 | Configuração: mudar algo e apertar Voltar | 1º Voltar avisa e foca Salvar; 2º sai sem salvar |
-| Bloqueado: 🔑 → PIN → +15 min | Menu sem 🔒; crédito aparece na configuração |
+| Bloqueado: 🔑 → PIN → +10 min (opções 10 a 60) | Menu sem 🔒; crédito aparece na configuração |
 
 ## CI mínimo (GitHub Actions)
 - `./gradlew test` e `lint` (+ `ktlintCheck`, `detekt` quando configurados).

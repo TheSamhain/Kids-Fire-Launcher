@@ -21,7 +21,7 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 **RF-05 Apps fora da lista [PROPOSTO]** Apps não liberados (Settings, Appstore etc.) são redirecionados ao menu. Implementação da v1 (ADR-027): todo app com ícone na tela inicial e fora da lista liberada leva ao menu.
 
-**RF-06 Configurações com PIN [DECIDIDO]** Acesso por gesto oculto de adulto (v1: botão Menu ≡ 3 vezes em 2 s [PROPOSTO, ADR-027]) + PIN. Permite: trocar PIN; escolher apps liberados numa grade com todos os apps instalados, liberados primeiro e os outros com 🚫, e a tela de cada app com "aparece no menu", "abrir ao ligar" e a regra dele (ADR-028); configurar regras de tempo (geral e por app); configurar prorrogação; ver uso do dia [PROPOSTO]; exportar/importar configuração [PROPOSTO].
+**RF-06 Configurações com PIN [DECIDIDO]** Acesso por gesto oculto de adulto (v1: botão Menu ≡ 3 vezes em 2 s, ADR-027) + PIN. Permite: trocar PIN; escolher apps liberados numa grade com todos os apps instalados, liberados primeiro e os outros com 🚫, e a tela de cada app com "aparece no menu", "abrir ao ligar" e a regra dele (ADR-028); configurar regras de tempo (geral e por app); configurar prorrogação; ver uso do dia [PROPOSTO]; exportar/importar configuração [PROPOSTO].
 
 **RF-07 Regra de tempo geral [DECIDIDO]** Composta por:
 - **Janela** opcional: início e/ou fim, cada um opcional. Valores entre 00:01 e 23:59; quando ambos existem, fim > início. A janela nunca atravessa a meia-noite.
@@ -41,7 +41,7 @@ Ordem interna de construção da v1 em `pendencias.md` (marcos M0–M4).
 
 **RF-13 Prorrogação automática [ADIADO, ADR-025]** Por enquanto não entra: ao acabar o tempo, bloqueia. Texto original, para quando for retomado: Se o tempo acabar durante uma reprodução e faltarem **≤ X min** para o fim do conteúdo (X configurável, padrão 10), o sistema espera o fim. Se a criança sair do conteúdo, bloqueia na hora. Configurável: se vale também para o fim da janela de horário; quais apps podem usá-la. [SPIKE 2: precisa ler posição/duração da reprodução]. Fallback se o spike falhar: tolerância fixa configurável (ex.: +N min), decisão em ADR.
 
-**RF-14 Prorrogação manual [DECIDIDO]** Na tela de bloqueio, o adulto digita o PIN e concede +N minutos, mesmo fora da janela ou do limite. O crédito expira ao esgotar os N minutos de uso contado como no RF-10 ou à meia-noite [PROPOSTO].
+**RF-14 Prorrogação manual [DECIDIDO]** Na tela de bloqueio, o adulto digita o PIN e concede +N minutos, mesmo fora da janela ou do limite, com N de 10 em 10, de 10 a 60 (ADR-029). O crédito expira ao esgotar os N minutos de uso contado como no RF-10 ou à meia-noite (ADR-027).
 
 **RF-15 Modo de falha [DECIDIDO]** ADR-007.
 
@@ -75,7 +75,7 @@ Configuração de exemplo: **geral** janela 10:00–19:00 e limite 2 h; **YouTub
 | 12 | Igual ao 11, mas faltam 12 min | Bloqueia (adiado, ADR-025) |
 | 13 | Igual ao 11, mas a criança sai do conteúdo | Bloqueia na hora (adiado, ADR-025) |
 | 14 | Igual ao 11, mas o app não pode usar prorrogação | Bloqueia (adiado, ADR-025) |
-| 15 | Bloqueada; adulto digita PIN e concede +15 min fora da janela | Libera por 15 min de uso |
+| 15 | Bloqueada; adulto digita PIN e concede +10 min fora da janela | Libera por 10 min de uso |
 | 16 | Relógio salta para trás ou fica inválido | Bloqueia (falha fechada) |
 | 17 | Sem janela e sem limite configurados | Permite tudo (só o menu e a lista de apps valem) |
 | 18 | Limite zero ou janela inválida na configuração | Rejeitado na tela de configuração; o motor trata como erro |
