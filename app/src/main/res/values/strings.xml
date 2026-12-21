@@ -1,3 +1,87 @@
 <resources>
     <string name="app_name">Kids Fire Launcher</string>
+    <!-- Tela inicial provisória (Spike de ambiente) -->
+    <string name="home_icon_emoji" translatable="false">📺</string>
+    <string name="home_icon_description">Televisão pronta para assistir</string>
+
+    <!-- Fiscal: descrição exibida ao adulto nas configurações de acessibilidade -->
+    <string name="accessibility_service_description">Kids Fire Launcher: observa qual app está aberto para aplicar os horários e limites definidos pelo adulto. Não lê o conteúdo da tela.</string>
+
+    <!-- Menu da criança (sem texto visível; ícones) -->
+    <string name="menu_locked_icon" translatable="false">🔒</string>
+
+    <!-- Aviso prévio (RF-11) -->
+    <string name="warning_icon" translatable="false">⏳</string>
+    <string name="warning_description">O tempo está acabando</string>
+
+    <!-- Tela de bloqueio (RF-12) -->
+    <string name="block_face_icon" translatable="false">😢</string>
+    <string name="block_face_description">Acabou o tempo de TV</string>
+    <string name="block_icon_window" translatable="false">🌙</string>
+    <string name="block_icon_limit" translatable="false">⏰</string>
+    <string name="block_icon_problem" translatable="false">⚠️</string>
+    <string name="block_adult_icon" translatable="false">🔑</string>
+    <string name="block_adult_button_description">Área do adulto: prorrogar o tempo com PIN</string>
+
+    <!-- PIN (área do adulto) -->
+    <string name="adult_create_pin">Crie um PIN de 6 dígitos</string>
+    <string name="adult_confirm_pin">Repita o PIN</string>
+    <string name="adult_enter_pin">Digite o PIN</string>
+    <string name="adult_new_pin">Digite o novo PIN</string>
+    <string name="adult_pin_mismatch">Os PINs não conferem. Tente de novo.</string>
+    <string name="adult_pin_wrong">PIN errado.</string>
+    <string name="adult_pin_locked">Muitas tentativas. Aguarde %1$d s.</string>
+    <string name="adult_pin_checking">Conferindo…</string>
+    <string name="pin_key_delete" translatable="false">⌫</string>
+    <string name="pin_key_ok">OK</string>
+
+    <!-- Prorrogação manual (RF-14) -->
+    <string name="extend_title">Prorrogar o tempo</string>
+    <string name="extend_option">+%1$d min</string>
+
+    <!-- Configurações (RF-06) -->
+    <string name="adult_title_settings">Configurações</string>
+    <string name="settings_hint">Cima/baixo: navegar. Esquerda/direita: mudar o valor. Botão central: ligar ou desligar.</string>
+    <string name="settings_section_status">Situação</string>
+    <string name="settings_guard_on">Fiscal (acessibilidade): ativo</string>
+    <string name="settings_guard_off">Fiscal (acessibilidade): DESLIGADO. Reative pelo ADB (doc/desenvolvimento.md).</string>
+    <string name="settings_listener_on">Leitor de reprodução: ativo</string>
+    <string name="settings_listener_off">Leitor de reprodução: desligado. Conta todo o tempo dentro dos apps.</string>
+    <string name="settings_clock_ok">Relógio: OK</string>
+    <string name="settings_clock_invalid">Relógio: inválido (a hora voltou). Tudo bloqueado até confirmar a hora abaixo.</string>
+    <string name="settings_guard_paused">Fiscal pausado até %1$s</string>
+    <string name="settings_usage_today">Uso hoje: %1$d min no total</string>
+    <string name="settings_usage_app">%1$s: %2$d min</string>
+    <string name="settings_credit">Crédito de prorrogação: %1$d min</string>
+    <string name="settings_section_general">Regra geral</string>
+    <string name="settings_window_start">Início da janela</string>
+    <string name="settings_window_end">Fim da janela</string>
+    <string name="settings_daily_limit">Limite diário</string>
+    <string name="settings_off">desligado</string>
+    <string name="settings_minutes">%1$d min</string>
+    <string name="settings_warn_before">Aviso antes do fim (0 = sem aviso)</string>
+    <string name="settings_extension_default">Prorrogação padrão</string>
+    <string name="settings_app_enabled">Aparece no menu</string>
+    <string name="settings_yes">sim</string>
+    <string name="settings_no">não</string>
+    <string name="settings_section_actions">Ações</string>
+    <string name="settings_section_apps">Apps do aparelho</string>
+    <string name="settings_apps_hint">Liberados primeiro. 🚫 = fora do menu, ⭐ = abre ao ligar. Aperte o centro para configurar.</string>
+    <string name="settings_apps_empty">Nenhum app encontrado no aparelho.</string>
+    <string name="settings_app_main">Abrir ao ligar ou acordar</string>
+    <string name="settings_unsaved">Há mudanças não salvas. Aperte Salvar, ou Voltar de novo para sair sem salvar.</string>
+    <string name="settings_app_back">Voltar à lista</string>
+    <string name="settings_app_cancel">Desfazer as mudanças deste app</string>
+    <string name="settings_app_disabled_icon" translatable="false">🚫</string>
+    <string name="settings_app_main_icon" translatable="false">⭐</string>
+    <string name="menu_empty">Nenhum app liberado ainda. Adulto: aperte o botão ≡ três vezes para configurar.</string>
+    <string name="settings_save">Salvar</string>
+    <string name="settings_saved">Configuração salva.</string>
+    <string name="settings_invalid">Regra inválida: o fim da janela precisa ser depois do início.</string>
+    <string name="settings_change_pin">Trocar PIN</string>
+    <string name="settings_pin_changed">PIN trocado.</string>
+    <string name="settings_pause_guard">Pausar o fiscal por 15 min (manutenção)</string>
+    <string name="settings_resume_guard">Retomar o fiscal agora</string>
+    <string name="settings_accept_clock">A hora do aparelho está certa: liberar o relógio</string>
+    <string name="settings_exit">Sair</string>
 </resources>

@@ -16,7 +16,28 @@ Regra: **teste primeiro**. Mudou regra de negócio → atualizar `requisitos.md`
 - Teste de tela muda só junto com a alteração da tela que o gerou; nunca é contornado (`doc/restricoes.md` §7).
 
 ### Telas sem teste de tela
-- (nenhuma ainda)
+- Tela inicial provisória (`HomeScreen`): testes escritos em `app/src/androidTest/.../HomeScreenTest.kt` e compilando, mas ainda não rodados no emulador (não solicitado). Registrada em 2026-12-19. Ela não é mais usada pelo `MainActivity` desde a v1.
+- v1 (2026-12-19, KAN-5), sem teste de tela (chave desabilitada). Todas foram verificadas à mão no stick:
+  - `MenuScreen` (grade, 🔒, instrução da primeira instalação);
+  - `BlockActivity`;
+  - `AdultActivity` (`PinPad`, prorrogação);
+  - `SettingsScreen` (grade de apps, detalhe do app, Voltar com mudanças pendentes);
+  - `WarningOverlay`.
+
+## Testes do motor (`:core-policy`)
+- JUnit 4.13.2 em `core-policy/src/test/`. Rodam com `./gradlew :core-policy:test` (ou `./gradlew test`), sem emulador.
+- `PolicyEngineTest`: cenários de `requisitos.md` (1–10, 15–18) e aviso prévio. `TimeRuleTest`: validação e janela. `UsageAccountantTest`: soma do uso, virada do dia e crédito. `ClockGuardTest`: relógio inválido. `CountingPolicyTest`: o que conta como uso (ADR-025).
+
+## Testes de JVM do `:app`
+- JUnit 4.13.2 (`testImplementation`, ADR-023) em `app/src/test/`. Rodam com `./gradlew test`, sem emulador. Usos:
+  - `RedirectDeciderTest` (Spike 1) e `PlaybackMathTest` (Spike 2);
+  - v1, só para a lógica pura (o que toca o Android é verificado no stick):
+    - `GuardCoreTest`: fiscal, redirecionamento, acordar, contagem, aviso, bloqueio, pausa e relógio;
+    - `ForegroundClassifierTest`;
+    - `PinHasherTest` e `PinAttemptLimiterTest`;
+    - `SettingsCodecTest` e `UsageCodecTest`;
+    - `AppCatalogTest`: grade e menu dinâmicos;
+    - `SettingsEditorTest`: controles e edição por app.
 
 ## Processo (hook e scripts de IA)
 - `bash .claude/hooks/__tests__/bloquear-commit.test.sh`: testes do hook que bloqueia commit direto. Ainda fora do `./gradlew test` (pendência).
@@ -28,7 +49,8 @@ Todos os cenários da tabela de `requisitos.md` mais:
 - Limite geral e do app: precedência pela mais restritiva.
 - Tempo no menu não consome nada.
 - Virada de dia à 00:00 zera o uso; uso persistido do dia anterior ignorado.
-- Prorrogação automática: limites X (≤ X permite, > X bloqueia), sair do conteúdo, app sem permissão de prorrogação, vale/não vale para janela.
+- Tempo só conta com vídeo tocando: pausa, navegação no app e menu não consomem (RF-10).
+- Prorrogação automática (adiada, ADR-025): limites X (≤ X permite, > X bloqueia), sair do conteúdo, app sem permissão de prorrogação, vale/não vale para janela.
 - Prorrogação manual: crédito, expiração, uso fora da janela.
 - Relógio inválido, salto negativo, mudança de fuso/hora.
 - Reinício no meio de uma sessão (persistência).
@@ -43,14 +65,18 @@ Todos os cenários da tabela de `requisitos.md` mais:
 ## Roteiro manual no aparelho (resumo)
 | Caso | Esperado |
 |------|----------|
-| Acordar o stick depois da logo da Amazon | Abre Moonfin (ou bloqueio) |
-| Home dentro do Moonfin/Disney+/YouTube | Menu do app |
-| Voltar na raiz do Moonfin | Menu do app |
+| Acordar o stick depois da logo da Amazon | Abre Wholphin (ou bloqueio) |
+| Home dentro do Wholphin/Moonfin/Disney+/YouTube | Menu do app |
+| Voltar na raiz do Wholphin | Menu do app |
 | Abrir Settings ou Appstore pelo caminho possível | Redirecionado |
-| Tempo acaba durante reprodução | Aviso → bloqueio ou espera do fim (RF-13) |
+| Tempo acaba durante reprodução | Aviso → bloqueio (RF-13 adiado, ADR-025) |
 | Reiniciar o stick no meio do dia | Uso do dia preservado |
 | Mudar a hora do aparelho | Bloqueia |
 | Matar o app | Falha aberta (Home Amazon) |
+| Abrir app instalado e não liberado (ex.: Pluto TV) | Menu do app |
+| Configuração: liberar app na grade, marcar "abrir ao ligar", salvar | App no menu (app inicial primeiro); acordar abre o app inicial |
+| Configuração: mudar algo e apertar Voltar | 1º Voltar avisa e foca Salvar; 2º sai sem salvar |
+| Bloqueado: 🔑 → PIN → +15 min | Menu sem 🔒; crédito aparece na configuração |
 
 ## CI mínimo (GitHub Actions)
 - `./gradlew test` e `lint` (+ `ktlintCheck`, `detekt` quando configurados).
@@ -80,8 +106,8 @@ fun blocksWhenOutsideGeneralWindow() {
     val clock = FakeClock(now = at("09:59"))
     val config = configWith(general = window(start = "10:00", end = "19:00"))
 
-    // Quando: o motor avalia o Moonfin em primeiro plano
-    val decision = evaluate(config, emptyUsage(), foreground("moonfin"), clock)
+    // Quando: o motor avalia o Wholphin em primeiro plano
+    val decision = evaluate(config, emptyUsage(), foreground("wholphin"), clock)
 
     // Então: bloqueia porque está fora da janela geral
     assertEquals(Decision.Block(BlockReason.OutsideWindow), decision)

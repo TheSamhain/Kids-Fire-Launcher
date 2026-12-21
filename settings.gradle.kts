@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Kids Fire Launcher"
 include(":app")
+include(":core-policy")

@@ -54,15 +54,22 @@ chmod +x scripts/ia/*.sh .githooks/pre-commit .claude/hooks/*.sh
 ## 5. Deploy no Fire TV Stick
 > Só o dono roda `adb` no aparelho real. A IA nunca roda sem pedido explícito.
 
-1. Ativar a depuração ADB no stick. **NÃO VERIFICADO** no Fire OS 7.7.1.8 (pendência): o caminho conhecido é Configurações → Minha Fire TV → Sobre → clicar várias vezes no nome do aparelho para liberar as Opções do desenvolvedor → ativar *Depuração ADB*.
-2. Descobrir o IP do stick na rede local (caminho NÃO VERIFICADO: Configurações → Minha Fire TV → Sobre → Rede). **Nunca** registre o IP no repositório.
-3. Instalar e acompanhar:
+1. Ativar a depuração ADB no stick (verificado no Fire OS 7.7.1.8, Spike 0): Configurações → Minha Fire TV → Sobre → clicar várias vezes no nome do aparelho para liberar as Opções do desenvolvedor → ativar *Depuração ADB*. Na primeira conexão, aceitar na TV o aviso para permitir a depuração (visto no Spike 0).
+2. Descobrir o IP do stick na rede local (verificado no Spike 0: Configurações → Minha Fire TV → Sobre → Rede). **Nunca** registre o IP no repositório.
+3. Instalar e acompanhar. O `adb` vem com o Android Studio em `~/Android/Sdk/platform-tools` (não instale outro pelo `apt`: dois servidores adb de versões diferentes derrubam um ao outro). Coloque essa pasta no `PATH`. Se o adb roda numa máquina remota (ex.: VM no NAS), ela precisa estar na mesma sub-rede do stick, e o acesso a partir de outro computador é por túnel SSH (`ssh -L 5037:localhost:5037 …`), nunca abrindo a porta 5037 na rede.
    ```bash
    adb connect <IP>:5555
    adb install -r app/build/outputs/apk/debug/app-debug.apk
    adb logcat -s KidLauncher
    ```
-4. Ativações por ADB (serviço de acessibilidade etc.): ver `spikes.md`. Os comandos exatos são confirmados no aparelho.
+4. Ativar o fiscal e o leitor de reprodução (verificado no stick, 2026-12-19). Não há tela do Fire OS para isso; é por ADB:
+   ```bash
+   adb shell settings put secure enabled_accessibility_services com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.enforcement.GuardService
+   adb shell settings put secure accessibility_enabled 1
+   adb shell cmd notification allow_listener com.leonoro.kidsfirelauncher/com.leonoro.kidsfirelauncher.enforcement.PlaybackListener
+   ```
+   **Depois de cada `adb install -r`**, reative o fiscal (ERR-001): `adb shell settings put secure enabled_accessibility_services '""'`, espere uns 3 s e rode as duas primeiras linhas acima. Confira apertando Home: deve abrir o menu do app. Se não abrir, repita. Depois de `pm clear`, só reiniciar o stick resolveu (ERR-002). Evite ligar e desligar o serviço muitas vezes seguidas (RescueParty, `pendencias.md`).
+   Primeiro uso: no menu, aperte Menu (≡) 3 vezes, crie o PIN e libere os apps na grade da configuração.
 5. **Desligar a depuração ADB** ao terminar (`restricoes.md` §2, `seguranca.md`).
 
 ## 6. Variáveis de ambiente e credenciais

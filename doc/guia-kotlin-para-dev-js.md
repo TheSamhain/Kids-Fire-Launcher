@@ -21,6 +21,9 @@
 | permissões em `app.json` | `AndroidManifest.xml` |
 | Metro / hot reload | Compose Preview, Apply Changes |
 | `console.log` | `Log.d("KidLauncher", ...)` e Logcat |
+| módulo singleton (`export const x = {...}`) | `object X { ... }` (ex.: `KnownApps`, `AppCatalog`) |
+| `localStorage` | `SharedPreferences` (o `Repository` guarda texto lá) |
+| tratar o botão Voltar (`popstate`, `BackHandler` do RN) | `BackHandler { ... }` dentro de um `@Composable` |
 
 ## Conceitos Android que aparecem aqui
 - **Activity**: uma tela. `MenuActivity`, `BlockActivity`, `SettingsActivity`.
@@ -32,8 +35,11 @@
 - **ADB**: ponte entre PC e aparelho (instalar, logs, conceder permissões).
 - **Logcat**: console do Android (`adb logcat`).
 - **DataStore**: armazenamento chave-valor tipado (como um `AsyncStorage` melhor).
-- **MediaSession**: como apps de vídeo/áudio expõem estado de reprodução ao sistema.
+- **MediaSession**: como apps de vídeo/áudio expõem estado de reprodução ao sistema (parecido com o `navigator.mediaSession` do navegador). Para ler as sessões de outros apps, o nosso precisa ser um **NotificationListenerService** habilitado: é o "crachá" exigido pelo `MediaSessionManager.getActiveSessions`, mesmo sem ler nenhuma notificação.
+- **`PlaybackState`**: posição e estado só são enviados quando algo muda; entre os avisos, a posição é estimada por `posição + tempo decorrido × velocidade` (`PlaybackMath`).
 - **Gradle**: sistema de build; módulos (`:core-policy`, `:app`) são "pacotes" internos.
+- **Source sets (`src/main`, `src/debug`, `src/test`)**: pastas por variante de build, como arquivos `.dev.ts` que só entram no bundle de desenvolvimento. O que está em `src/debug/` (código, manifest, recursos) só vai para o APK de debug; `src/test/` roda na JVM (como Jest, sem aparelho); `src/androidTest/` roda no emulador.
+- **`testImplementation`**: dependência só de teste, como `devDependencies`; não entra no APK.
 
 ## Ordem sugerida de estudo (≈ 2–3 h antes de revisar código)
 1. Sintaxe básica de Kotlin: `val/var`, funções, `data class`, `when`, nulos (`?`, `?:`).

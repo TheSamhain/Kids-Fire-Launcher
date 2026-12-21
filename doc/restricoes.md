@@ -4,7 +4,7 @@
 - Base Android 9 (API 28). Hardware modesto.
 - A Amazon já bloqueou launchers customizados em atualizações do Fire OS 7 (relatado desde a 7.2.7.3) e colocou ferramentas desse tipo em lista negra. Existe um método de privilégios de sistema para Fire OS 7/8, mas é exploit e **não está verificado** para a 7.7.1.8. Fora do projeto (ADR-013).
 - Sem root, sem Device Owner. Logo não há como impedir desinstalação, reset de fábrica ou configurações por quem tem acesso total ao aparelho.
-- O stick quase nunca reinicia: ele **acorda** do repouso. O gatilho de "ligar" é o acordar (a confirmar no Spike 1).
+- O stick quase nunca reinicia: ele **acorda** do repouso. O gatilho de "ligar" é o acordar, visto pelo `SCREEN_ON`; ao acordar volta o último app (Spike 1, com `input keyevent`; botão real NÃO VERIFICADO).
 - O relógio vem da rede (sem RTC próprio). Sem internet, a hora pode estar errada (RF falha fechada).
 - Atualizações do Fire OS podem mudar o comportamento. Consideram-se parte do risco.
 - Permissões úteis concedíveis por ADB (a confirmar no aparelho): `WRITE_SECURE_SETTINGS`, acesso a estatísticas de uso, ativação do serviço de acessibilidade, acesso do listener de notificações.
